@@ -18,11 +18,11 @@ class CausalService:
     def __init__(self, db_path: Optional[str] = None):
         self.db_path = db_path
 
-    def get_season_effects(self, season: str) -> Dict[str, Any]:
-        """Retrieves all ATE and HTE effects for a season."""
-        ate_records = get_causal_effects(season, effect_type="ATE", db_path=self.db_path)
-        temp_hte = get_hourly_hte(season, treatment="temp", db_path=self.db_path)
-        rh_hte = get_hourly_hte(season, treatment="rh", db_path=self.db_path)
+    def get_season_effects(self, season: str, year: Optional[int] = None) -> Dict[str, Any]:
+        """Retrieves all ATE and HTE effects for a season and year."""
+        ate_records = get_causal_effects(season, effect_type="ATE", year=year, db_path=self.db_path)
+        temp_hte = get_hourly_hte(season, treatment="temp", year=year, db_path=self.db_path)
+        rh_hte = get_hourly_hte(season, treatment="rh", year=year, db_path=self.db_path)
 
         ates = {r["treatment"]: {
             "effect_value": r["effect_value"],
@@ -32,6 +32,7 @@ class CausalService:
 
         return {
             "season": season,
+            "year": year or 2024,
             "ate": ates,
             "hte_temp_hourly": temp_hte,
             "hte_rh_hourly": rh_hte

@@ -143,6 +143,21 @@ CREATE TABLE IF NOT EXISTS explanations (
     completion_tokens INTEGER,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 9. Persistent Interactive Chat Messages
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL DEFAULT 'default',
+    role TEXT NOT NULL,                -- 'user' or 'assistant'
+    content TEXT NOT NULL,
+    evidence_json TEXT,                -- Structured evidence packet for assistant turns
+    model_name TEXT,
+    date_context TEXT,
+    season_context TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id, created_at);
 """
 
 
@@ -172,17 +187,53 @@ def init_db(db_path: Optional[str] = None):
         conn.executescript(SCHEMA_SQL)
 
 
-def get_available_dates(season: Optional[str] = None, db_path: Optional[str] = None) -> List[str]:
-    """Returns sorted unique dates available in the database."""
+def get_available_dates(season: Optional[str] = None, year: Optional[int] = None, db_path: Optional[str] = None) -> List[str]:
+    """Returns sorted unique dates available in the database, optionally filtered by season and year."""
     with get_db_connection(db_path) as conn:
+        query = "SELECT DISTINCT date FROM load_data"
+        conditions = []
+        params = []
         if season:
-            cursor = conn.execute(
-                "SELECT DISTINCT date FROM load_data WHERE season = ? ORDER BY date",
-                (season,)
-            )
-        else:
-            cursor = conn.execute("SELECT DISTINCT date FROM load_data ORDER BY date")
+            conditions.append("season = ?")
+            params.append(season)
+        if year:
+            conditions.append("year = ?")
+            params.append(year)
+        if conditions:
+            query += " WHERE " + " AND ".join(conditions)
+        query += " ORDER BY date"
+        cursor = conn.execute(query, tuple(params))
         return [row["date"] for row in cursor.fetchall()]
+
+
+def get_available_seasons(db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Returns all available season and year combinations present in the database."""
+    with get_db_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            SELECT year, season, COUNT(DISTINCT date) as days, COUNT(*) as intervals
+            FROM load_data
+            GROUP BY year, season
+            ORDER BY year DESC, 
+                     CASE season 
+                       WHEN 'Winter' THEN 1 
+                       WHEN 'Summer' THEN 2 
+                       WHEN 'Monsoon' THEN 3 
+                       WHEN 'Autumn' THEN 4 
+                     END DESC
+            """
+        )
+        return [
+            {
+                "year": int(row["year"]),
+                "season": row["season"],
+                "value": f"{row['year']}-{row['season']}",
+                "label": f"{row['season']} {row['year']}",
+                "days": int(row["days"]),
+                "intervals": int(row["intervals"])
+            }
+            for row in cursor.fetchall()
+        ]
 
 
 def get_daily_records(date_str: str, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
@@ -199,43 +250,59 @@ def get_daily_records(date_str: str, db_path: Optional[str] = None) -> List[Dict
         return [dict(row) for row in cursor.fetchall()]
 
 
-def get_causal_effects(season: str, effect_type: Optional[str] = None, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Retrieves causal estimates (ATE or HTE) for a given season."""
+def get_causal_effects(season: str, effect_type: Optional[str] = None, year: Optional[int] = None, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Retrieves causal estimates (ATE or HTE) for a given season and year."""
+    target_year = year or 2024
+    run_id = f"dml_{target_year}_{season.lower()}"
     with get_db_connection(db_path) as conn:
+        query = "SELECT * FROM causal_effects WHERE season = ? AND run_id = ?"
+        params = [season, run_id]
         if effect_type:
-            cursor = conn.execute(
-                """
-                SELECT * FROM causal_effects
-                WHERE season = ? AND effect_type = ?
-                ORDER BY treatment, hour
-                """,
-                (season, effect_type)
-            )
-        else:
-            cursor = conn.execute(
-                """
-                SELECT * FROM causal_effects
-                WHERE season = ?
-                ORDER BY effect_type, treatment, hour
-                """,
-                (season,)
-            )
-        return [dict(row) for row in cursor.fetchall()]
+            query += " AND effect_type = ?"
+            params.append(effect_type)
+        query += " ORDER BY treatment, hour"
+        cursor = conn.execute(query, tuple(params))
+        rows = [dict(row) for row in cursor.fetchall()]
+        if not rows:
+            # Fallback if specific run_id not found
+            fallback_query = "SELECT * FROM causal_effects WHERE season = ?"
+            fallback_params = [season]
+            if effect_type:
+                fallback_query += " AND effect_type = ?"
+                fallback_params.append(effect_type)
+            fallback_query += " ORDER BY treatment, hour"
+            cursor = conn.execute(fallback_query, tuple(fallback_params))
+            rows = [dict(row) for row in cursor.fetchall()]
+        return rows
 
 
-def get_hourly_hte(season: str, treatment: str, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
-    """Retrieves the 24-hour diurnal HTE curve for a specific season and treatment."""
+def get_hourly_hte(season: str, treatment: str, year: Optional[int] = None, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Retrieves the 24-hour diurnal HTE curve for a specific season, treatment, and year."""
+    target_year = year or 2024
+    run_id = f"dml_{target_year}_{season.lower()}"
     with get_db_connection(db_path) as conn:
         cursor = conn.execute(
             """
             SELECT hour, effect_value, ci_lower, ci_upper
             FROM causal_effects
-            WHERE season = ? AND treatment = ? AND effect_type = 'HTE'
+            WHERE season = ? AND run_id = ? AND treatment = ? AND effect_type = 'HTE'
             ORDER BY hour ASC
             """,
-            (season, treatment)
+            (season, run_id, treatment)
         )
-        return [dict(row) for row in cursor.fetchall()]
+        rows = [dict(row) for row in cursor.fetchall()]
+        if not rows:
+            cursor = conn.execute(
+                """
+                SELECT hour, effect_value, ci_lower, ci_upper
+                FROM causal_effects
+                WHERE season = ? AND treatment = ? AND effect_type = 'HTE'
+                ORDER BY hour ASC
+                """,
+                (season, treatment)
+            )
+            rows = [dict(row) for row in cursor.fetchall()]
+        return rows
 
 
 def get_xai_results(season: str, explanation_type: str = "SHAP_GLOBAL", db_path: Optional[str] = None) -> List[Dict[str, Any]]:
@@ -316,4 +383,72 @@ def get_day_hourly_hte(date_str: str, db_path: Optional[str] = None) -> List[Dic
             (date_str,)
         )
         return [dict(row) for row in cursor.fetchall()]
+
+
+def save_chat_message(
+    role: str,
+    content: str,
+    evidence: Optional[Dict[str, Any]] = None,
+    model_name: Optional[str] = None,
+    date_context: Optional[str] = None,
+    season_context: Optional[str] = None,
+    session_id: str = "default",
+    db_path: Optional[str] = None
+) -> int:
+    """Saves a message (user or assistant) to persistent chat history."""
+    init_db(db_path)
+    with get_db_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO chat_messages (session_id, role, content, evidence_json, model_name, date_context, season_context)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                session_id,
+                role,
+                content,
+                json.dumps(evidence) if evidence else None,
+                model_name,
+                date_context,
+                season_context
+            )
+        )
+        return cursor.lastrowid
+
+
+def get_chat_messages(session_id: str = "default", limit: int = 150, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Retrieves conversation history ordered chronologically."""
+    init_db(db_path)
+    with get_db_connection(db_path) as conn:
+        cursor = conn.execute(
+            """
+            SELECT id, session_id, role, content, evidence_json, model_name, date_context, season_context, created_at
+            FROM chat_messages
+            WHERE session_id = ?
+            ORDER BY id ASC
+            LIMIT ?
+            """,
+            (session_id, limit)
+        )
+        messages = []
+        for row in cursor.fetchall():
+            m = dict(row)
+            if m.get("evidence_json"):
+                try:
+                    m["evidence"] = json.loads(m["evidence_json"])
+                except Exception:
+                    m["evidence"] = None
+            else:
+                m["evidence"] = None
+            messages.append(m)
+        return messages
+
+
+def clear_chat_messages(session_id: str = "default", db_path: Optional[str] = None) -> bool:
+    """Clears conversation history for the given session."""
+    init_db(db_path)
+    with get_db_connection(db_path) as conn:
+        conn.execute("DELETE FROM chat_messages WHERE session_id = ?", (session_id,))
+        return True
+
 

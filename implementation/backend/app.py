@@ -16,7 +16,14 @@ PROJECT_ROOT = os.path.dirname(CURRENT_DIR)
 FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
 sys.path.insert(0, PROJECT_ROOT)
 
-from backend.db import get_available_dates, get_daily_records
+from backend.db import (
+    get_available_dates,
+    get_available_seasons,
+    get_daily_records,
+    save_chat_message,
+    get_chat_messages,
+    clear_chat_messages
+)
 from backend.services.dtw import DTWService
 from backend.services.causal import CausalService
 from backend.services.xai import XAIService
@@ -72,10 +79,23 @@ class TataPowerRequestHandler(SimpleHTTPRequestHandler):
             })
             return
 
-        # 2. Available Dates
+        # 2. Available Seasons (across all historical years)
+        elif path == "/api/seasons":
+            seasons = get_available_seasons()
+            self._send_json({"seasons": seasons, "total": len(seasons)})
+            return
+
+        # 2b. Available Dates
         elif path == "/api/dates":
             season = qs.get("season", [None])[0]
-            dates = get_available_dates(season=season)
+            year = qs.get("year", [None])[0]
+            if season and "-" in season:
+                parts = season.split("-")
+                if parts[0].isdigit():
+                    year = parts[0]
+                    season = parts[1]
+            year_int = int(year) if year and str(year).isdigit() else None
+            dates = get_available_dates(season=season, year=year_int)
             self._send_json({"dates": dates, "total": len(dates)})
             return
 
@@ -104,8 +124,29 @@ class TataPowerRequestHandler(SimpleHTTPRequestHandler):
 
         # 5. Causal Effects & Seasonal Hourly HTE
         elif path.startswith("/api/causal/"):
-            season = path.replace("/api/causal/", "").capitalize().strip()
-            effects = causal_svc.get_season_effects(season)
+            raw = path.replace("/api/causal/", "").strip()
+            year = qs.get("year", [None])[0]
+            if "/" in raw:
+                p1, p2 = raw.split("/", 1)
+                if p1.isdigit():
+                    year = p1
+                    season = p2.capitalize()
+                else:
+                    season = p1.capitalize()
+                    year = p2
+            elif "-" in raw:
+                p1, p2 = raw.split("-", 1)
+                if p1.isdigit():
+                    year = p1
+                    season = p2.capitalize()
+                else:
+                    season = p1.capitalize()
+                    year = p2
+            else:
+                season = raw.capitalize()
+
+            year_int = int(year) if year and str(year).isdigit() else 2024
+            effects = causal_svc.get_season_effects(season, year=year_int)
             self._send_json(effects)
             return
 
@@ -121,6 +162,13 @@ class TataPowerRequestHandler(SimpleHTTPRequestHandler):
             season = path.replace("/api/xai/", "").capitalize().strip()
             shap_data = xai_svc.get_global_importance(season)
             self._send_json({"season": season, "shap_features": shap_data})
+            return
+
+        # 7. Persistent Chat History Endpoint
+        elif path == "/api/chat/history":
+            session_id = qs.get("session_id", ["default"])[0]
+            history = get_chat_messages(session_id=session_id)
+            self._send_json({"messages": history, "count": len(history)})
             return
 
         # Serve static files (Dashboard UI)
@@ -148,11 +196,23 @@ class TataPowerRequestHandler(SimpleHTTPRequestHandler):
         elif path == "/api/explain":
             date_str = data.get("date")
             question = data.get("question")
+            session_id = data.get("session_id", "default")
             if not date_str:
                 self._send_json({"error": "Missing target date"}, status=400)
                 return
             try:
+                user_msg = question or f"Explain load drivers, causal effects, and sensitivities for {date_str}"
+                save_chat_message(role="user", content=user_msg, date_context=date_str, session_id=session_id)
                 explanation = explainer.explain(query_date=date_str, user_question=question)
+                msg_id = save_chat_message(
+                    role="assistant",
+                    content=explanation.get("answer", ""),
+                    evidence=explanation.get("evidence"),
+                    model_name=explanation.get("model", "gemma-4-e2b"),
+                    date_context=date_str,
+                    session_id=session_id
+                )
+                explanation["message_id"] = msg_id
                 self._send_json(explanation)
             except Exception as e:
                 self._send_json({"error": str(e)}, status=500)
@@ -161,16 +221,35 @@ class TataPowerRequestHandler(SimpleHTTPRequestHandler):
         # 3. Interactive Prompt / Chat Reasoning Endpoint (gemma-4-e2b via LM Studio)
         elif path in ["/api/chat", "/api/prompt"]:
             prompt = data.get("prompt") or data.get("question")
+            session_id = data.get("session_id", "default")
             if not prompt:
                 self._send_json({"error": "Missing prompt"}, status=400)
                 return
             date_str = data.get("date")
             season = data.get("season")
             try:
+                save_chat_message(role="user", content=prompt, date_context=date_str, season_context=season, session_id=session_id)
                 result = explainer.answer_prompt(prompt=prompt, date=date_str, season=season)
+                msg_id = save_chat_message(
+                    role="assistant",
+                    content=result.get("answer", ""),
+                    evidence=result.get("evidence"),
+                    model_name=result.get("model", "gemma-4-e2b"),
+                    date_context=date_str,
+                    season_context=season,
+                    session_id=session_id
+                )
+                result["message_id"] = msg_id
                 self._send_json(result)
             except Exception as e:
                 self._send_json({"error": str(e)}, status=500)
+            return
+
+        # 4. Clear Chat History Endpoint
+        elif path == "/api/chat/clear":
+            session_id = data.get("session_id", "default")
+            clear_chat_messages(session_id=session_id)
+            self._send_json({"status": "cleared", "session_id": session_id})
             return
 
         self._send_json({"error": "Endpoint not found"}, status=404)
