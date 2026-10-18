@@ -18,11 +18,156 @@ let currentDayHteData = [];
 let hteViewMode = "all"; // 'all' (all 6 treatment drivers) or 'temp' (temperature only)
 
 // DOM Elements
+const yearSelect = document.getElementById("yearSelect");
 const seasonSelect = document.getElementById("seasonSelect");
 const dateSelect = document.getElementById("dateSelect");
 const dayMeanLoadEl = document.getElementById("dayMeanLoad");
 const dayPeakLoadEl = document.getElementById("dayPeakLoad");
 const dayMeanTempEl = document.getElementById("dayMeanTemp");
+
+const tabBtnAnalysis = document.getElementById("tabBtnAnalysis");
+const tabBtnChat = document.getElementById("tabBtnChat");
+const tabAnalysis = document.getElementById("tabAnalysis");
+const tabChat = document.getElementById("tabChat");
+const tabStatusPill = document.getElementById("tabStatusPill");
+const activeContextBadge = document.getElementById("activeContextBadge");
+
+// Theme Toggle Elements & Storage
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeToggleIcon = document.getElementById("themeToggleIcon");
+const themeToggleLabel = document.getElementById("themeToggleLabel");
+const THEME_STORAGE_KEY = "tata_power_theme";
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  if (isDark) {
+    document.body.classList.remove("light-theme");
+    document.body.classList.add("dark-theme");
+    if (themeToggleIcon) themeToggleIcon.textContent = "☀️";
+    if (themeToggleLabel) themeToggleLabel.textContent = "Light Mode";
+    if (themeToggleBtn) themeToggleBtn.setAttribute("title", "Switch to Tata Light Mode");
+  } else {
+    document.body.classList.remove("dark-theme");
+    document.body.classList.add("light-theme");
+    if (themeToggleIcon) themeToggleIcon.textContent = "🌙";
+    if (themeToggleLabel) themeToggleLabel.textContent = "Dark Mode";
+    if (themeToggleBtn) themeToggleBtn.setAttribute("title", "Switch to Dark Mode");
+  }
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch (e) {
+    console.warn("Unable to persist theme:", e);
+  }
+
+  updateChartsTheme(isDark);
+}
+
+function updateChartsTheme(isDark) {
+  const gridColor = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.05)";
+  const tickColor = isDark ? "#94a3b8" : "#64748b";
+  const titleColor = isDark ? "#cbd5e1" : "#475569";
+  const tooltipBg = isDark ? "#0b1329" : "#0f172a";
+  const tooltipBorder = isDark ? "#1e293b" : "#e2e8f0";
+
+  if (loadCurveChart) {
+    if (loadCurveChart.options.scales && loadCurveChart.options.scales.x) {
+      loadCurveChart.options.scales.x.grid.color = gridColor;
+      loadCurveChart.options.scales.x.ticks.color = tickColor;
+    }
+    if (loadCurveChart.options.scales && loadCurveChart.options.scales.y) {
+      loadCurveChart.options.scales.y.grid.color = gridColor;
+      loadCurveChart.options.scales.y.ticks.color = tickColor;
+      if (loadCurveChart.options.scales.y.title) {
+        loadCurveChart.options.scales.y.title.color = titleColor;
+      }
+    }
+    if (loadCurveChart.options.plugins && loadCurveChart.options.plugins.legend) {
+      loadCurveChart.options.plugins.legend.labels.color = titleColor;
+    }
+    if (loadCurveChart.options.plugins && loadCurveChart.options.plugins.tooltip) {
+      loadCurveChart.options.plugins.tooltip.backgroundColor = tooltipBg;
+      loadCurveChart.options.plugins.tooltip.borderColor = tooltipBorder;
+    }
+    if (loadCurveChart.data.datasets && loadCurveChart.data.datasets.length > 0) {
+      loadCurveChart.data.datasets[0].borderColor = isDark ? "#10b981" : "#059669";
+      loadCurveChart.data.datasets[0].backgroundColor = isDark ? "rgba(16, 185, 129, 0.2)" : "rgba(16, 185, 129, 0.12)";
+    }
+    loadCurveChart.update();
+  }
+
+  if (hteChart) {
+    if (hteChart.options.scales && hteChart.options.scales.x) {
+      hteChart.options.scales.x.grid.color = gridColor;
+      hteChart.options.scales.x.ticks.color = tickColor;
+      if (hteChart.options.scales.x.title) {
+        hteChart.options.scales.x.title.color = titleColor;
+      }
+    }
+    if (hteChart.options.scales && hteChart.options.scales.y) {
+      hteChart.options.scales.y.grid.color = gridColor;
+      hteChart.options.scales.y.ticks.color = tickColor;
+      if (hteChart.options.scales.y.title) {
+        hteChart.options.scales.y.title.color = titleColor;
+      }
+    }
+    if (hteChart.options.plugins && hteChart.options.plugins.legend) {
+      hteChart.options.plugins.legend.labels.color = titleColor;
+    }
+    if (hteChart.options.plugins && hteChart.options.plugins.tooltip) {
+      hteChart.options.plugins.tooltip.backgroundColor = tooltipBg;
+      hteChart.options.plugins.tooltip.borderColor = tooltipBorder;
+    }
+    hteChart.update();
+  }
+
+  if (shapChart) {
+    if (shapChart.options.scales && shapChart.options.scales.x) {
+      shapChart.options.scales.x.grid.color = gridColor;
+      shapChart.options.scales.x.ticks.color = tickColor;
+    }
+    if (shapChart.options.scales && shapChart.options.scales.y) {
+      shapChart.options.scales.y.ticks.color = isDark ? "#f1f5f9" : "#0f172a";
+    }
+    if (shapChart.data.datasets && shapChart.data.datasets.length > 0) {
+      shapChart.data.datasets[0].backgroundColor = isDark ? "rgba(16, 185, 129, 0.85)" : "rgba(5, 150, 105, 0.85)";
+      shapChart.data.datasets[0].borderColor = isDark ? "#10b981" : "#047857";
+    }
+    shapChart.update();
+  }
+}
+
+
+function switchTab(target) {
+  if (target === "analysis") {
+    if (tabBtnAnalysis) tabBtnAnalysis.classList.add("active");
+    if (tabBtnChat) tabBtnChat.classList.remove("active");
+    if (tabAnalysis) tabAnalysis.classList.remove("hidden");
+    if (tabChat) tabChat.classList.add("hidden");
+    if (tabStatusPill) tabStatusPill.style.display = "flex";
+
+    // Force charts to resize smoothly upon becoming visible
+    if (loadCurveChart) loadCurveChart.resize();
+    if (hteChart) hteChart.resize();
+    if (shapChart) shapChart.resize();
+  } else {
+    if (tabBtnChat) tabBtnChat.classList.add("active");
+    if (tabBtnAnalysis) tabBtnAnalysis.classList.remove("active");
+    if (tabChat) tabChat.classList.remove("hidden");
+    if (tabAnalysis) tabAnalysis.classList.add("hidden");
+    if (tabStatusPill) tabStatusPill.style.display = "none";
+
+    if (llmPromptInput) llmPromptInput.focus();
+  }
+}
+
+function updateContextBadge() {
+  if (!activeContextBadge) return;
+  const yr = yearSelect ? yearSelect.value : "";
+  const sn = seasonSelect ? seasonSelect.value : "";
+  const dt = dateSelect ? dateSelect.value : "";
+  activeContextBadge.textContent = `${yr} ${sn} • ${dt || "Loading..."}`;
+}
 
 const hteDateBadge = document.getElementById("hteDateBadge");
 const hteDateDisplay = document.getElementById("hteDateDisplay");
@@ -45,19 +190,117 @@ const sqlPreviewCode = document.getElementById("sqlPreviewCode");
 const queryAnswerVal = document.getElementById("queryAnswerVal");
 const querySampleVal = document.getElementById("querySampleVal");
 
+const newChatBtn = document.getElementById("newChatBtn");
 const generateExplanationBtn = document.getElementById("generateExplanationBtn");
-const evidenceJsonViewer = document.getElementById("evidenceJsonViewer");
-const explanationText = document.getElementById("explanationText");
+const clearChatBtn = document.getElementById("clearChatBtn");
+const chatMessagesThread = document.getElementById("chatMessagesThread");
 const llmPromptInput = document.getElementById("llmPromptInput");
 const askLlmBtn = document.getElementById("askLlmBtn");
-const modelStatusTag = document.getElementById("modelStatusTag");
-const explanationTitle = document.getElementById("explanationTitle");
+
+// Persistent Chat Session ID
+const CHAT_SESSION_KEY = "tata_power_chat_session_id";
+let currentSessionId = localStorage.getItem(CHAT_SESSION_KEY) || "default";
+
+// Helper to cleanly format effect numbers with proper signs
+function formatEffect(val, unit = "") {
+  if (val === undefined || val === null || isNaN(val)) return `-- <span class="unit">${unit}</span>`;
+  const num = Number(val);
+  const sign = num > 0 ? "+" : "";
+  return `${sign}${num.toFixed(4)} <span class="unit">${unit}</span>`;
+}
+
+// Helper to cleanly format 95% confidence intervals without double signs
+function formatCi(ciLower, ciUpper) {
+  if (ciLower === undefined || ciLower === null || ciUpper === undefined || ciUpper === null) return "[--, --]";
+  const low = Number(ciLower);
+  const high = Number(ciUpper);
+  const [minVal, maxVal] = low <= high ? [low, high] : [high, low];
+  const minSign = minVal > 0 ? "+" : "";
+  const maxSign = maxVal > 0 ? "+" : "";
+  return `[${minSign}${minVal.toFixed(4)}, ${maxSign}${maxVal.toFixed(4)}]`;
+}
+
+let allSeasonsData = [];
+
+// Dynamically populate Year and Season dropdowns across 2018-2026
+async function loadAvailableYearsAndSeasons() {
+  try {
+    const res = await fetch(`${API_BASE}/api/seasons`);
+    const data = await res.json();
+    if (data.seasons && data.seasons.length > 0) {
+      allSeasonsData = data.seasons;
+
+      // Extract unique years sorted descending
+      const years = Array.from(new Set(allSeasonsData.map((s) => s.year))).sort((a, b) => b - a);
+      if (yearSelect) {
+        yearSelect.innerHTML = "";
+        years.forEach((yr) => {
+          const opt = document.createElement("option");
+          opt.value = yr;
+          opt.textContent = yr;
+          if (yr === 2024) opt.selected = true;
+          yearSelect.appendChild(opt);
+        });
+        if (!yearSelect.value && years.length > 0) {
+          yearSelect.value = years[0];
+        }
+      }
+
+      updateSeasonDropdownForYear(false);
+    }
+  } catch (err) {
+    console.error("Failed to load seasons from API:", err);
+  }
+}
+
+function updateSeasonDropdownForYear(triggerChange = true) {
+  const selectedYear = parseInt(yearSelect.value, 10);
+  const seasonsForYear = allSeasonsData
+    .filter((s) => s.year === selectedYear)
+    .map((s) => s.season);
+
+  const prevSeason = seasonSelect.value;
+  seasonSelect.innerHTML = "";
+
+  const preferredOrder = ["Autumn", "Monsoon", "Summer", "Winter"];
+  const seasonsToShow = [];
+  preferredOrder.forEach((s) => {
+    if (seasonsForYear.includes(s)) seasonsToShow.push(s);
+  });
+  seasonsForYear.forEach((s) => {
+    if (!seasonsToShow.includes(s)) seasonsToShow.push(s);
+  });
+
+  seasonsToShow.forEach((sn) => {
+    const opt = document.createElement("option");
+    opt.value = sn;
+    opt.textContent = sn;
+    seasonSelect.appendChild(opt);
+  });
+
+  if (seasonsToShow.includes(prevSeason)) {
+    seasonSelect.value = prevSeason;
+  } else if (seasonsToShow.includes("Autumn")) {
+    seasonSelect.value = "Autumn";
+  } else if (seasonsToShow.length > 0) {
+    seasonSelect.selectedIndex = 0;
+  }
+
+  if (triggerChange) {
+    handleSeasonOrYearChange();
+  }
+}
 
 // Initialize Application
 document.addEventListener("DOMContentLoaded", async () => {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
+  applyTheme(savedTheme);
   initCharts();
+  updateChartsTheme(savedTheme === "dark");
   setupEventListeners();
-  await handleSeasonChange();
+  await loadAvailableYearsAndSeasons();
+  await handleSeasonOrYearChange();
+  await loadChatHistory();
 });
 
 function initCharts() {
@@ -85,23 +328,25 @@ function initCharts() {
       plugins: {
         legend: {
           position: "top",
-          labels: { color: "#94a3b8", font: { family: "Inter", size: 12 } }
+          labels: { color: "#475569", font: { family: "Inter", size: 12 } }
         },
         tooltip: {
-          backgroundColor: "#1e293b",
-          borderColor: "#334155",
+          backgroundColor: "#0f172a",
+          titleColor: "#f8fafc",
+          bodyColor: "#f8fafc",
+          borderColor: "#e2e8f0",
           borderWidth: 1
         }
       },
       scales: {
         x: {
-          grid: { color: "rgba(255, 255, 255, 0.05)" },
+          grid: { color: "rgba(0, 0, 0, 0.05)" },
           ticks: { color: "#64748b", maxTicksLimit: 12 }
         },
         y: {
-          grid: { color: "rgba(255, 255, 255, 0.05)" },
+          grid: { color: "rgba(0, 0, 0, 0.05)" },
           ticks: { color: "#64748b" },
-          title: { display: true, text: "Grid Load (MW)", color: "#94a3b8" }
+          title: { display: true, text: "Grid Load (MW)", color: "#475569" }
         }
       }
     }
@@ -126,7 +371,7 @@ function initCharts() {
           display: true,
           position: "top",
           labels: {
-            color: "#94a3b8",
+            color: "#475569",
             font: { family: "Inter", size: 11 },
             usePointStyle: true,
             boxWidth: 8,
@@ -134,8 +379,10 @@ function initCharts() {
           }
         },
         tooltip: {
-          backgroundColor: "#1e293b",
-          borderColor: "#334155",
+          backgroundColor: "#0f172a",
+          titleColor: "#f8fafc",
+          bodyColor: "#f8fafc",
+          borderColor: "#e2e8f0",
           borderWidth: 1,
           padding: 10,
           callbacks: {
@@ -149,14 +396,14 @@ function initCharts() {
       },
       scales: {
         x: {
-          grid: { color: "rgba(255, 255, 255, 0.05)" },
-          ticks: { color: "#94a3b8", maxRotation: 0, autoSkip: false },
-          title: { display: true, text: "Hour of the Day (0-23)", color: "#94a3b8" }
+          grid: { color: "rgba(0, 0, 0, 0.05)" },
+          ticks: { color: "#64748b", maxRotation: 0, autoSkip: false },
+          title: { display: true, text: "Hour of the Day (0-23)", color: "#475569" }
         },
         y: {
-          grid: { color: "rgba(255, 255, 255, 0.07)" },
-          ticks: { color: "#94a3b8" },
-          title: { display: true, text: "Treatment Effect (MW)", color: "#94a3b8" }
+          grid: { color: "rgba(0, 0, 0, 0.05)" },
+          ticks: { color: "#64748b" },
+          title: { display: true, text: "Treatment Effect (MW)", color: "#475569" }
         }
       }
     }
@@ -172,8 +419,8 @@ function initCharts() {
         {
           label: "Global SHAP Importance",
           data: [],
-          backgroundColor: "rgba(59, 130, 246, 0.75)",
-          borderColor: "#3b82f6",
+          backgroundColor: "rgba(5, 150, 105, 0.85)",
+          borderColor: "#047857",
           borderWidth: 1,
           borderRadius: 4
         }
@@ -186,12 +433,12 @@ function initCharts() {
       plugins: { legend: { display: false } },
       scales: {
         x: {
-          grid: { color: "rgba(255, 255, 255, 0.05)" },
+          grid: { color: "rgba(0, 0, 0, 0.05)" },
           ticks: { color: "#64748b" }
         },
         y: {
           grid: { display: false },
-          ticks: { color: "#cbd5e1", font: { family: "JetBrains Mono", size: 11 } }
+          ticks: { color: "#0f172a", font: { family: "JetBrains Mono", size: 11 } }
         }
       }
     }
@@ -199,7 +446,22 @@ function initCharts() {
 }
 
 function setupEventListeners() {
-  seasonSelect.addEventListener("change", handleSeasonChange);
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      const isCurrentlyDark = document.body.classList.contains("dark-theme");
+      applyTheme(isCurrentlyDark ? "light" : "dark");
+    });
+  }
+
+  if (tabBtnAnalysis) tabBtnAnalysis.addEventListener("click", () => switchTab("analysis"));
+  if (tabBtnChat) tabBtnChat.addEventListener("click", () => switchTab("chat"));
+
+  if (yearSelect) {
+    yearSelect.addEventListener("change", () => {
+      updateSeasonDropdownForYear(true);
+    });
+  }
+  seasonSelect.addEventListener("change", handleSeasonOrYearChange);
   dateSelect.addEventListener("change", handleDateChange);
 
   toggleDtwMatchesBtn.addEventListener("click", () => {
@@ -238,72 +500,94 @@ function setupEventListeners() {
     });
   });
 
-  generateExplanationBtn.addEventListener("click", handleGenerateExplanation);
+  if (newChatBtn) newChatBtn.addEventListener("click", handleNewChat);
+  if (generateExplanationBtn) generateExplanationBtn.addEventListener("click", handleGenerateExplanation);
+  if (clearChatBtn) clearChatBtn.addEventListener("click", handleClearChat);
 
-  askLlmBtn.addEventListener("click", handleUserPrompt);
-  llmPromptInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleUserPrompt();
-  });
+  if (askLlmBtn) askLlmBtn.addEventListener("click", handleUserPrompt);
+
+  if (llmPromptInput) {
+    llmPromptInput.addEventListener("input", () => {
+      llmPromptInput.style.height = "auto";
+      llmPromptInput.style.height = Math.min(llmPromptInput.scrollHeight, 140) + "px";
+    });
+    llmPromptInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleUserPrompt();
+      }
+    });
+  }
 
   document.querySelectorAll(".prompt-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      llmPromptInput.value = chip.getAttribute("data-p");
-      handleUserPrompt();
+      const p = chip.getAttribute("data-p");
+      if (p && llmPromptInput) {
+        llmPromptInput.value = p;
+        handleUserPrompt();
+      }
     });
   });
 }
 
-async function handleSeasonChange() {
-  const season = seasonSelect.value;
+async function handleSeasonOrYearChange() {
+  const year = yearSelect ? parseInt(yearSelect.value, 10) : 2024;
+  const season = seasonSelect ? seasonSelect.value : "Autumn";
 
-  // 1. Fetch available dates
-  const resDates = await fetch(`${API_BASE}/api/dates?season=${season}`);
+  // 1. Fetch available dates for this specific season & year
+  const resDates = await fetch(`${API_BASE}/api/dates?season=${encodeURIComponent(season)}&year=${year}`);
   const dataDates = await resDates.json();
 
   dateSelect.innerHTML = "";
-  dataDates.dates.forEach((d) => {
-    const opt = document.createElement("option");
-    opt.value = d;
-    opt.textContent = d;
-    dateSelect.appendChild(opt);
-  });
+  if (dataDates.dates && dataDates.dates.length > 0) {
+    dataDates.dates.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d;
+      opt.textContent = d;
+      dateSelect.appendChild(opt);
+    });
 
-  // Select a relevant date (e.g. middle of season or Diwali for Autumn)
-  if (season === "Autumn") {
-    dateSelect.value = "2024-11-01"; // Diwali date
-  } else if (dataDates.dates.length > 0) {
-    dateSelect.value = dataDates.dates[Math.floor(dataDates.dates.length / 2)];
+    // Select a relevant date (e.g. Diwali date for Autumn 2024 if present, else middle day)
+    if (year === 2024 && season === "Autumn" && dataDates.dates.includes("2024-11-01")) {
+      dateSelect.value = "2024-11-01";
+    } else {
+      dateSelect.value = dataDates.dates[Math.floor(dataDates.dates.length / 2)];
+    }
   }
 
-  // 2. Fetch Causal Effects and Diurnal HTE
-  const resCausal = await fetch(`${API_BASE}/api/causal/${season}`);
+  // 2. Fetch Causal Effects and Diurnal HTE for this specific season & year
+  const resCausal = await fetch(`${API_BASE}/api/causal/${encodeURIComponent(season)}?year=${year}`);
   const dataCausal = await resCausal.json();
 
   if (dataCausal.ate) {
     const t = dataCausal.ate.temp;
-    if (t) {
-      betaTempValueEl.innerHTML = `+${t.effect_value} <span class="unit">MW / °C</span>`;
-      tempCiEl.textContent = `[+${t.ci_lower}, +${t.ci_upper}]`;
+    if (t && betaTempValueEl) {
+      betaTempValueEl.innerHTML = formatEffect(t.effect_value, "MW / °C");
+      tempCiEl.textContent = formatCi(t.ci_lower, t.ci_upper);
     }
     const rh = dataCausal.ate.rh;
-    if (rh) {
-      betaRhValueEl.innerHTML = `${rh.effect_value > 0 ? "+" : ""}${rh.effect_value} <span class="unit">MW / %</span>`;
-      rhCiEl.textContent = `[${rh.ci_lower}, ${rh.ci_upper}]`;
+    if (rh && betaRhValueEl) {
+      betaRhValueEl.innerHTML = formatEffect(rh.effect_value, "MW / %");
+      rhCiEl.textContent = formatCi(rh.ci_lower, rh.ci_upper);
     }
     const fest = dataCausal.ate.festival;
-    if (fest) {
-      betaFestValueEl.innerHTML = `+${fest.effect_value} <span class="unit">MW</span>`;
-      festCiEl.textContent = `[+${fest.ci_lower}, +${fest.ci_upper}]`;
+    if (fest && betaFestValueEl) {
+      betaFestValueEl.innerHTML = formatEffect(fest.effect_value, "MW");
+      festCiEl.textContent = formatCi(fest.ci_lower, fest.ci_upper);
     }
   }
 
   // 3. Fetch SHAP Feature Importances
-  const resXai = await fetch(`${API_BASE}/api/xai/${season}`);
-  const dataXai = await resXai.json();
-  if (dataXai.shap_features) {
-    shapChart.data.labels = dataXai.shap_features.map((f) => f.feature);
-    shapChart.data.datasets[0].data = dataXai.shap_features.map((f) => f.importance);
-    shapChart.update();
+  try {
+    const resXai = await fetch(`${API_BASE}/api/xai/${encodeURIComponent(season)}`);
+    const dataXai = await resXai.json();
+    if (dataXai.shap_features && shapChart) {
+      shapChart.data.labels = dataXai.shap_features.map((f) => f.feature);
+      shapChart.data.datasets[0].data = dataXai.shap_features.map((f) => f.importance);
+      shapChart.update();
+    }
+  } catch (err) {
+    console.error("SHAP features error:", err);
   }
 
   await handleDateChange();
@@ -312,6 +596,8 @@ async function handleSeasonChange() {
 async function handleDateChange() {
   const dateStr = dateSelect.value;
   if (!dateStr) return;
+
+  updateContextBadge();
 
   // 1. Fetch Day Curve
   const resDay = await fetch(`${API_BASE}/api/day/${dateStr}`);
@@ -473,12 +759,13 @@ function renderDtwList() {
 function renderLoadCurve() {
   if (!currentDayData) return;
 
+  const isDark = document.body.classList.contains("dark-theme");
   const datasets = [
     {
       label: `Observed Load (${currentDayData.date})`,
       data: currentDayData.raw_load,
-      borderColor: "#38bdf8",
-      backgroundColor: "rgba(56, 189, 248, 0.12)",
+      borderColor: isDark ? "#10b981" : "#059669",
+      backgroundColor: isDark ? "rgba(16, 185, 129, 0.2)" : "rgba(16, 185, 129, 0.12)",
       fill: true,
       borderWidth: 2.5,
       tension: 0.35,
@@ -487,7 +774,7 @@ function renderLoadCurve() {
   ];
 
   if (showDtwOverlay && currentDtwMatches) {
-    const colors = ["#a855f7", "#ec4899", "#10b981"];
+    const colors = ["#2563eb", "#d97706", "#7c3aed"];
     currentDtwMatches.forEach((m, idx) => {
       datasets.push({
         label: `DTW #${m.rank}: ${m.historical_date}`,
@@ -532,29 +819,266 @@ async function executeNlQuery() {
   }
 }
 
+// =============================================================================
+// Causal AI Chatbot: Multi-turn State, SQLite Persistence, and UI Rendering
+// =============================================================================
+
+function scrollToBottom() {
+  if (chatMessagesThread) {
+    chatMessagesThread.scrollTop = chatMessagesThread.scrollHeight;
+  }
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function formatTime(isoStr) {
+  try {
+    if (!isoStr) {
+      isoStr = new Date().toISOString();
+    }
+    let normalized = typeof isoStr === "string" ? isoStr.trim() : "";
+    // If SQLite stored UTC datetime "YYYY-MM-DD HH:MM:SS" without Z, append Z for UTC parsing
+    if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(normalized)) {
+      normalized = normalized.replace(" ", "T") + "Z";
+    }
+    const dateObj = new Date(normalized || isoStr);
+    const validDate = isNaN(dateObj.getTime()) ? new Date() : dateObj;
+
+    const timeStr = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    }).format(validDate);
+
+    return timeStr.toUpperCase();
+  } catch (e) {
+    return "";
+  }
+}
+
+function evidenceKeysSummary(ev) {
+  if (!ev) return "";
+  const parts = [];
+  if (ev.season_causal_ate || ev.causal_ate) parts.push("EconML ATE");
+  if (ev.hourly_hte) parts.push("Diurnal HTE");
+  if (ev.dtw_matches && ev.dtw_matches.length > 0) parts.push("DTW Matches");
+  if (ev.sql_executed) parts.push("SQL Execution");
+  return parts.length > 0 ? parts.join(" • ") : "Grounded Evidence";
+}
+
+function renderWelcomeCard() {
+  if (!chatMessagesThread) return;
+  chatMessagesThread.innerHTML = `
+    <div class="chat-welcome-card" id="chatWelcomeCard">
+      <div class="welcome-icon">⚡</div>
+      <h4>Interactive Causal AI Reasoning Console</h4>
+      <p>Ask any analytical or causal question regarding grid load behavior or anomalous spike root causes.</p>
+    </div>
+  `;
+}
+
+function renderChatMessage(msg, scroll = true) {
+  if (!chatMessagesThread) return;
+
+  // Remove welcome card if it exists
+  const welcomeCard = document.getElementById("chatWelcomeCard");
+  if (welcomeCard) welcomeCard.remove();
+
+  const isUser = msg.role === "user";
+  const msgEl = document.createElement("div");
+  msgEl.className = `chat-message ${isUser ? "user-message" : "assistant-message"}`;
+  if (msg.id) msgEl.setAttribute("data-id", msg.id);
+
+  const timeStr = formatTime(msg.created_at);
+
+  if (isUser) {
+    msgEl.innerHTML = `
+      <div class="message-meta">
+        <span class="sender-name">You</span>
+        <span class="message-time">${timeStr}</span>
+      </div>
+      <div class="message-bubble">
+        <div class="message-text">${escapeHtml(msg.content)}</div>
+      </div>
+      <div class="message-avatar">👤</div>
+    `;
+  } else {
+    let evidenceHtml = "";
+    if (msg.evidence && Object.keys(msg.evidence).length > 0) {
+      const summaryLabel = evidenceKeysSummary(msg.evidence);
+      evidenceHtml = `
+        <details class="evidence-accordion">
+          <summary class="evidence-summary">
+            <span>Evidence Packet (${escapeHtml(summaryLabel)})</span>
+            <span style="font-size: 0.72rem; color: #818cf8;">Inspect JSON ▾</span>
+          </summary>
+          <div class="evidence-body">
+            <pre>${escapeHtml(JSON.stringify(msg.evidence, null, 2))}</pre>
+          </div>
+        </details>
+      `;
+    }
+
+    msgEl.innerHTML = `
+      <div class="message-avatar">⚡</div>
+      <div class="message-bubble">
+        <div class="message-meta">
+          <span class="sender-name">Causal AI Agent</span>
+          <span class="message-time">${timeStr}</span>
+        </div>
+        <div class="message-text">
+          ${renderMarkdown(msg.content)}
+        </div>
+        ${evidenceHtml}
+      </div>
+    `;
+  }
+
+  chatMessagesThread.appendChild(msgEl);
+  if (scroll) scrollToBottom();
+}
+
+function showTypingIndicator(statusText = "Reasoning with gemma-4-e2b...") {
+  hideTypingIndicator();
+  if (!chatMessagesThread) return;
+
+  const ind = document.createElement("div");
+  ind.id = "typingIndicatorEl";
+  ind.className = "chat-message assistant-message";
+  ind.innerHTML = `
+    <div class="message-avatar">⚡</div>
+    <div class="typing-bubble">
+      <div class="typing-dots">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+      <span id="typingStatusText">${escapeHtml(statusText)}</span>
+    </div>
+  `;
+  chatMessagesThread.appendChild(ind);
+  scrollToBottom();
+}
+
+function hideTypingIndicator() {
+  const el = document.getElementById("typingIndicatorEl");
+  if (el) el.remove();
+}
+
+async function loadChatHistory() {
+  if (!chatMessagesThread) return;
+  chatMessagesThread.innerHTML = `<div class="chat-loading" style="padding: 2rem; text-align: center; color: var(--text-dim);"><p>Loading conversation history...</p></div>`;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/chat/history?session_id=${encodeURIComponent(currentSessionId)}`);
+    const data = await res.json();
+    chatMessagesThread.innerHTML = "";
+
+    if (data.messages && data.messages.length > 0) {
+      data.messages.forEach((msg) => {
+        renderChatMessage(msg, false);
+      });
+      scrollToBottom();
+    } else {
+      renderWelcomeCard();
+    }
+  } catch (err) {
+    console.error("Failed to load chat history from SQLite:", err);
+    chatMessagesThread.innerHTML = "";
+    renderWelcomeCard();
+  }
+}
+
+function handleNewChat() {
+  currentSessionId = "session_" + Date.now();
+  localStorage.setItem(CHAT_SESSION_KEY, currentSessionId);
+  if (chatMessagesThread) {
+    chatMessagesThread.innerHTML = "";
+    renderWelcomeCard();
+  }
+  if (llmPromptInput) {
+    llmPromptInput.value = "";
+    llmPromptInput.style.height = "auto";
+    llmPromptInput.focus();
+  }
+}
+
+async function handleClearChat() {
+  if (!confirm("Are you sure you want to clear this conversation history?")) return;
+  try {
+    await fetch(`${API_BASE}/api/chat/clear`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_id: currentSessionId })
+    });
+    chatMessagesThread.innerHTML = "";
+    renderWelcomeCard();
+  } catch (err) {
+    console.error("Failed to clear chat:", err);
+  }
+}
+
 async function handleGenerateExplanation() {
-  const dateStr = dateSelect.value;
+  const dateStr = dateSelect ? dateSelect.value : "";
   if (!dateStr) return;
 
+  switchTab("chat");
+
+  const promptText = `Explain load drivers, diurnal HTE sensitivities, and causal impacts for ${dateStr}`;
+
+  // 1. Render User Message immediately
+  renderChatMessage({
+    role: "user",
+    content: promptText,
+    date_context: dateStr,
+    created_at: new Date().toISOString()
+  });
+
   generateExplanationBtn.disabled = true;
-  generateExplanationBtn.innerHTML = `<span>⏳ Synthesizing (gemma-4-e2b)...</span>`;
-  explanationText.innerHTML = `<p class="placeholder-text">Prompting LM Studio local model (gemma-4-e2b)...</p>`;
+  generateExplanationBtn.innerHTML = `<span>⏳ Synthesizing...</span>`;
+  showTypingIndicator(`Synthesizing causal profile for ${dateStr} with gemma-4-e2b...`);
 
   try {
     const res = await fetch(`${API_BASE}/api/explain`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: jsonString({ date: dateStr })
+      body: JSON.stringify({ date: dateStr, session_id: currentSessionId })
     });
     const data = await res.json();
+    hideTypingIndicator();
 
-    // Render Evidence JSON
-    evidenceJsonViewer.textContent = JSON.stringify(data.evidence, null, 2);
-
-    // Render Markdown as formatted HTML
-    explanationText.innerHTML = renderMarkdown(data.answer);
+    if (data.error) {
+      renderChatMessage({
+        role: "assistant",
+        content: `**Error**: ${data.error}`,
+        created_at: new Date().toISOString()
+      });
+    } else {
+      renderChatMessage({
+        role: "assistant",
+        content: data.answer,
+        evidence: data.evidence,
+        model_name: data.model || "gemma-4-e2b",
+        date_context: dateStr,
+        created_at: new Date().toISOString()
+      });
+    }
   } catch (err) {
-    explanationText.innerHTML = `<p style="color: #f43f5e;">Error: ${err.message}</p>`;
+    hideTypingIndicator();
+    renderChatMessage({
+      role: "assistant",
+      content: `**Network Error**: ${err.message}`,
+      created_at: new Date().toISOString()
+    });
   } finally {
     generateExplanationBtn.disabled = false;
     generateExplanationBtn.innerHTML = `<span>📅 Explain Selected Day</span>`;
@@ -562,67 +1086,146 @@ async function handleGenerateExplanation() {
 }
 
 async function handleUserPrompt() {
+  if (!llmPromptInput) return;
   const prompt = llmPromptInput.value.trim();
   if (!prompt) return;
 
-  askLlmBtn.disabled = true;
-  askLlmBtn.innerHTML = `<span>⏳ Reasoning (gemma-4-e2b)...</span>`;
-  explanationTitle.textContent = `Reasoning: "${prompt.slice(0, 38)}..."`;
-  explanationText.innerHTML = `<p class="placeholder-text">Querying SQLite database, gathering EconML causal estimates, checking HTE & DTW, and prompting <strong>gemma-4-e2b</strong>...</p>`;
+  // Clear input field and reset height
+  llmPromptInput.value = "";
+  llmPromptInput.style.height = "auto";
+
+  // 1. Render User Message immediately
+  renderChatMessage({
+    role: "user",
+    content: prompt,
+    date_context: dateSelect ? dateSelect.value : null,
+    season_context: seasonSelect ? seasonSelect.value : null,
+    created_at: new Date().toISOString()
+  });
+
+  if (askLlmBtn) {
+    askLlmBtn.disabled = true;
+    askLlmBtn.innerHTML = `<span>⏳ Reasoning...</span>`;
+  }
+  showTypingIndicator("Thinking");
 
   try {
     const res = await fetch(`${API_BASE}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: jsonString({
+      body: JSON.stringify({
         prompt: prompt,
-        date: dateSelect.value,
-        season: seasonSelect.value
+        date: dateSelect ? dateSelect.value : undefined,
+        season: seasonSelect ? seasonSelect.value : undefined,
+        session_id: currentSessionId
       })
     });
     const data = await res.json();
+    hideTypingIndicator();
 
-    // 1. Display full structured evidence packet
-    evidenceJsonViewer.textContent = JSON.stringify(data.evidence, null, 2);
+    if (data.error) {
+      renderChatMessage({
+        role: "assistant",
+        content: `**Error**: ${data.error}`,
+        created_at: new Date().toISOString()
+      });
+    } else {
+      renderChatMessage({
+        role: "assistant",
+        content: data.answer,
+        evidence: data.evidence,
+        model_name: data.model || "gemma-4-e2b",
+        date_context: dateSelect ? dateSelect.value : undefined,
+        season_context: seasonSelect ? seasonSelect.value : undefined,
+        created_at: new Date().toISOString()
+      });
 
-    // 2. Render reasoned answer
-    explanationText.innerHTML = renderMarkdown(data.answer);
-
-    // 3. Update model badge
-    if (modelStatusTag) {
-      modelStatusTag.textContent = data.model;
-    }
-
-    // 4. Also synchronize SQL Console preview if SQL was executed
-    if (data.sql_executed) {
-      sqlPreviewCode.textContent = data.sql_executed;
-      queryAnswerVal.textContent = data.calculated_value !== null ? `${data.calculated_value} ${data.unit}` : "Multiple records";
-      querySampleVal.textContent = `${data.sample_count} intervals`;
+      // Synchronize SQL Console preview if SQL was executed
+      if (data.sql_executed && sqlPreviewCode) {
+        sqlPreviewCode.textContent = data.sql_executed;
+        if (queryAnswerVal) {
+          queryAnswerVal.textContent =
+            data.calculated_value !== null && data.calculated_value !== undefined
+              ? `${data.calculated_value} ${data.unit || "MW"}`
+              : "Multiple records";
+        }
+        if (querySampleVal) {
+          querySampleVal.textContent = `${data.sample_count || 0} intervals`;
+        }
+      }
     }
   } catch (err) {
-    explanationText.innerHTML = `<p style="color: #f43f5e;">Error processing prompt: ${err.message}</p>`;
+    hideTypingIndicator();
+    renderChatMessage({
+      role: "assistant",
+      content: `**Network Error**: ${err.message}`,
+      created_at: new Date().toISOString()
+    });
   } finally {
-    askLlmBtn.disabled = false;
-    askLlmBtn.innerHTML = `<span>⚡ Ask gemma-4-e2b</span>`;
+    if (askLlmBtn) {
+      askLlmBtn.disabled = false;
+      askLlmBtn.innerHTML = `<span>⚡ Ask</span>`;
+    }
   }
-}
-
-function jsonString(obj) {
-  return JSON.stringify(obj);
 }
 
 function renderMarkdown(md) {
   if (!md) return "";
-  const paragraphs = md.split(/\n\s*\n/);
-  return paragraphs.map(p => {
-    let formatted = p.trim()
-      .replace(/^### (.*$)/gim, "<h3>$1</h3>")
-      .replace(/^## (.*$)/gim, "<h2>$1</h2>")
-      .replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>")
-      .replace(/\*(.*?)\*/gim, "<em>$1</em>")
-      .replace(/^[-*] (.*$)/gim, "<li>$1</li>")
-      .replace(/\n/g, "<br>");
-    return `<p style="margin-bottom: 0.85rem; line-height: 1.65;">${formatted}</p>`;
-  }).join("");
+
+  // Split into paragraphs / blocks
+  const rawParagraphs = md.split(/\n\s*\n/);
+  return rawParagraphs
+    .map((p) => {
+      let trimmed = p.trim();
+      if (!trimmed) return "";
+
+      // Headers
+      if (trimmed.startsWith("### ")) {
+        return `<h4 class="md-h4">${escapeHtml(trimmed.slice(4))}</h4>`;
+      }
+      if (trimmed.startsWith("## ")) {
+        return `<h3 class="md-h3">${escapeHtml(trimmed.slice(3))}</h3>`;
+      }
+      if (trimmed.startsWith("# ")) {
+        return `<h2 class="md-h2">${escapeHtml(trimmed.slice(2))}</h2>`;
+      }
+
+      // Check if block consists of list items
+      const lines = trimmed.split("\n");
+      const isList = lines.every((line) => line.trim().match(/^[-*•]\s+/) || line.trim().match(/^\d+\.\s+/));
+
+      if (isList) {
+        const listItemsHtml = lines
+          .map((line) => {
+            const cleanLine = line.trim().replace(/^[-*•]\s+/, "").replace(/^\d+\.\s+/, "");
+            return `<li>${formatInlineMarkdown(cleanLine)}</li>`;
+          })
+          .join("");
+        return `<ul style="margin: 0.4rem 0 0.6rem 1.25rem; padding: 0;">${listItemsHtml}</ul>`;
+      }
+
+      // Standard paragraph with inline formatting
+      return `<p style="margin-bottom: 0.65rem; line-height: 1.6;">${formatInlineMarkdown(trimmed)}</p>`;
+    })
+    .join("");
+}
+
+function formatInlineMarkdown(text) {
+  if (!text) return "";
+  let safe = escapeHtml(text);
+
+  // Bold **text**
+  safe = safe.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+  // Italic *text*
+  safe = safe.replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+  // Inline `code`
+  safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  // Newlines inside paragraphs
+  safe = safe.replace(/\n/g, "<br>");
+
+  return safe;
 }
 
