@@ -112,27 +112,31 @@ class SafeSQLAgent:
         }
         all_dates: List[str] = []
 
-        # Find ISO dates
-        for m in re.finditer(r"\b(202[3-5]-\d{2}-\d{2})\b", question):
+        # Find general year in question (matches any year from 1900 to 2099)
+        q_year_match = re.search(r"\b((?:19|20)\d{2})\b", question)
+        q_year = q_year_match.group(1) if q_year_match else None
+
+        # Find ISO dates (e.g. 2020-08-24)
+        for m in re.finditer(r"\b((?:19|20)\d{2}-\d{2}-\d{2})\b", question):
             d = m.group(1)
             if d not in all_dates:
                 all_dates.append(d)
 
-        # Find text dates like "15 Oct 2024" or "15th October 2024"
-        for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:\s+(202[3-5]))?\b", q):
+        # Find text dates like "24 August 2020", "15 Oct 2024", or "15th October 2024"
+        for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*(?:\s+((?:19|20)\d{2}))?\b", q):
             day_num = m.group(1).zfill(2)
             mon_str = month_map.get(m.group(2)[:3])
-            yr_str = m.group(3) or "2024"
+            yr_str = m.group(3) or q_year or "2024"
             if mon_str:
                 d = f"{yr_str}-{mon_str}-{day_num}"
                 if d not in all_dates:
                     all_dates.append(d)
 
-        # Also find "October 15, 2024"
-        for m in re.finditer(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s+(202[3-5]))?\b", q):
+        # Also find "August 24, 2020" or "October 15, 2024"
+        for m in re.finditer(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s+((?:19|20)\d{2}))?\b", q):
             day_num = m.group(2).zfill(2)
             mon_str = month_map.get(m.group(1)[:3])
-            yr_str = m.group(3) or "2024"
+            yr_str = m.group(3) or q_year or "2024"
             if mon_str:
                 d = f"{yr_str}-{mon_str}-{day_num}"
                 if d not in all_dates:
@@ -172,8 +176,7 @@ class SafeSQLAgent:
                 season_val = "Autumn"
 
         # 7. Year
-        year_match = re.search(r"\b(202[3-5])\b", question)
-        year_val = int(year_match.group(1)) if year_match else (int(date_val.split("-")[0]) if date_val else 2024)
+        year_val = int(q_year) if q_year else (int(date_val.split("-")[0]) if date_val else 2024)
 
         # 8. Grouping
         group_by = None
@@ -254,14 +257,14 @@ class SafeSQLAgent:
         if intent.date:
             where_clauses.append("date = ?")
             params.append(intent.date)
+        else:
+            if intent.season:
+                where_clauses.append("season = ?")
+                params.append(intent.season)
 
-        if intent.season:
-            where_clauses.append("season = ?")
-            params.append(intent.season)
-
-        if intent.year:
-            where_clauses.append("year = ?")
-            params.append(intent.year)
+            if intent.year:
+                where_clauses.append("year = ?")
+                params.append(intent.year)
 
         if intent.hour is not None:
             where_clauses.append("hour = ?")

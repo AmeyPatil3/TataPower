@@ -6,6 +6,11 @@
 
 const API_BASE = "";
 
+// Safety alias for JSON.stringify
+if (typeof window !== "undefined" && typeof window.jsonString === "undefined") {
+  window.jsonString = JSON.stringify;
+}
+
 // Global Chart References
 let loadCurveChart = null;
 let hteChart = null;
@@ -804,7 +809,7 @@ async function executeNlQuery() {
     const res = await fetch(`${API_BASE}/api/query`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: jsonString({ question: q })
+      body: JSON.stringify({ question: q })
     });
     const data = await res.json();
 

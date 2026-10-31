@@ -331,7 +331,13 @@
     <p>Tata Power Causal AI Dashboard</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    // Safety polyfill for cached browser sessions
+    if (typeof jsonString === "undefined") {
+      window.jsonString = JSON.stringify;
+    }
+  </script>
+  <script src="app.js?v=2.0"></script>
 </body>
 
 </html>

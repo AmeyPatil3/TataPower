@@ -9,6 +9,7 @@ import os
 import sys
 import re
 import json
+import ssl
 import socket
 import urllib.parse
 import urllib.request
@@ -16,6 +17,20 @@ from typing import List, Dict, Any, Optional
 
 # Enforce strict socket timeout to ensure fast responses
 socket.setdefaulttimeout(3.0)
+
+def get_ssl_context() -> ssl.SSLContext:
+    """
+    Returns an SSL context that handles self-signed certs or missing local CA bundles on macOS.
+    """
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        pass
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 BACKEND_DIR = os.path.dirname(CURRENT_DIR)
@@ -53,7 +68,7 @@ def fetch_historical_weather_openmeteo(date_str: str) -> Optional[Dict[str, Any]
             f"&timezone=Asia%2FKolkata"
         )
         req = urllib.request.Request(url, headers={"User-Agent": "TataPower-LoadAnalyst/1.0"})
-        with urllib.request.urlopen(req, timeout=4.0) as resp:
+        with urllib.request.urlopen(req, timeout=4.0, context=get_ssl_context()) as resp:
             data = json.loads(resp.read().decode())
             daily = data.get("daily", {})
             if daily.get("temperature_2m_max"):
@@ -96,7 +111,7 @@ def fetch_live_duckduckgo_search(query: str, max_results: int = 2) -> List[Dict[
             )
         }
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=5.0) as response:
+        with urllib.request.urlopen(req, timeout=5.0, context=get_ssl_context()) as response:
             soup = BeautifulSoup(response.read(), "html.parser")
             elements = soup.find_all("div", class_="result__body")
             for el in elements:
@@ -165,9 +180,9 @@ class WebSearchService:
 
         # 3. Live search via DuckDuckGo
         search_term = query
-        if date_str and date_str not in query:
-            search_term = f"Mumbai weather electricity events {date_str} {query}"
-        elif "mumbai" not in search_term.lower():
+        if date_str and date_str not in query and len(query.split()) <= 6:
+            search_term = f"Mumbai weather electricity {date_str} {query}"
+        elif "mumbai" not in search_term.lower() and len(query.split()) <= 10:
             search_term = f"Mumbai {search_term}"
 
         web_hits = fetch_live_duckduckgo_search(search_term, max_results=max_results)
