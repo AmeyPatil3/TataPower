@@ -95,7 +95,13 @@ class LMStudioClient:
         url = f"{endpoint['url']}/chat/completions"
         target_model = model or self.default_model
 
-        if endpoint["type"] == "groq" and "gemma" in target_model:
+        if endpoint["type"] == "ollama":
+            # Map LM Studio model name to the active Ollama model
+            if self.default_model and self.default_model != "google/gemma-4-e2b":
+                target_model = self.default_model
+            elif target_model == "google/gemma-4-e2b":
+                target_model = "gemma4:e2b"
+        elif endpoint["type"] == "groq" and "gemma" in target_model:
             target_model = "llama-3.1-8b-instant"
 
         payload = {
@@ -118,9 +124,11 @@ class LMStudioClient:
                 choice = result["choices"][0]
                 msg = choice["message"]
                 content = msg.get("content") or ""
-                # If content is empty because reasoning consumed tokens, check reasoning_content
+                # If content is empty because reasoning consumed tokens, check reasoning_content or reasoning
                 if not content.strip() and msg.get("reasoning_content"):
                     content = msg.get("reasoning_content")
+                elif not content.strip() and msg.get("reasoning"):
+                    content = msg.get("reasoning")
 
                 print(f"[LLM] Received natural language response from {target_model} via {endpoint['type']} ({len(content)} chars)")
                 return {
