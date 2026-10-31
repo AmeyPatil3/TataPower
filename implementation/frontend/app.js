@@ -952,6 +952,8 @@ function renderChatMessage(msg, scroll = true) {
   if (scroll) scrollToBottom();
 }
 
+let typingTimerInterval = null;
+
 function showTypingIndicator(statusText = "Reasoning with gemma-4-e2b...") {
   hideTypingIndicator();
   if (!chatMessagesThread) return;
@@ -959,6 +961,8 @@ function showTypingIndicator(statusText = "Reasoning with gemma-4-e2b...") {
   const ind = document.createElement("div");
   ind.id = "typingIndicatorEl";
   ind.className = "chat-message assistant-message";
+  const startTime = Date.now();
+
   ind.innerHTML = `
     <div class="message-avatar">⚡</div>
     <div class="typing-bubble">
@@ -967,14 +971,27 @@ function showTypingIndicator(statusText = "Reasoning with gemma-4-e2b...") {
         <span class="typing-dot"></span>
         <span class="typing-dot"></span>
       </div>
-      <span id="typingStatusText">${escapeHtml(statusText)}</span>
+      <span id="typingStatusText">${escapeHtml(statusText)} (1s)</span>
     </div>
   `;
   chatMessagesThread.appendChild(ind);
   scrollToBottom();
+
+  if (typingTimerInterval) clearInterval(typingTimerInterval);
+  typingTimerInterval = setInterval(() => {
+    const statusEl = document.getElementById("typingStatusText");
+    if (statusEl) {
+      const elapsed = Math.round((Date.now() - startTime) / 1000);
+      statusEl.textContent = `${statusText} (${elapsed}s)`;
+    }
+  }, 1000);
 }
 
 function hideTypingIndicator() {
+  if (typingTimerInterval) {
+    clearInterval(typingTimerInterval);
+    typingTimerInterval = null;
+  }
   const el = document.getElementById("typingIndicatorEl");
   if (el) el.remove();
 }
@@ -1079,6 +1096,17 @@ async function handleGenerateExplanation() {
     }
   } catch (err) {
     hideTypingIndicator();
+    // Safety check: if network timeout occurred but SQLite saved the message, retrieve it
+    try {
+      const histRes = await fetch(`${API_BASE}/api/chat/history?session_id=${encodeURIComponent(currentSessionId)}`);
+      const histData = await histRes.json();
+      const lastMsg = histData.messages && histData.messages[histData.messages.length - 1];
+      if (lastMsg && lastMsg.role === "assistant") {
+        renderChatMessage(lastMsg, true);
+        return;
+      }
+    } catch (_) {}
+
     renderChatMessage({
       role: "assistant",
       content: `**Network Error**: ${err.message}`,
@@ -1161,6 +1189,17 @@ async function handleUserPrompt() {
     }
   } catch (err) {
     hideTypingIndicator();
+    // Safety check: if network timeout occurred but SQLite saved the message, retrieve it
+    try {
+      const histRes = await fetch(`${API_BASE}/api/chat/history?session_id=${encodeURIComponent(currentSessionId)}`);
+      const histData = await histRes.json();
+      const lastMsg = histData.messages && histData.messages[histData.messages.length - 1];
+      if (lastMsg && lastMsg.role === "assistant") {
+        renderChatMessage(lastMsg, true);
+        return;
+      }
+    } catch (_) {}
+
     renderChatMessage({
       role: "assistant",
       content: `**Network Error**: ${err.message}`,

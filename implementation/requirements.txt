@@ -1,0 +1,24 @@
+# Tata Power Platform — Python Dependencies
+# Install with: pip3 install -r requirements.txt
+
+# Scientific computing
+numpy>=1.24.0
+
+# Causal inference (EconML) — brings in scikit-learn, scipy automatically
+econml>=0.15.0
+
+# Gradient boosting for XAI pipeline
+xgboost>=2.0.0
+
+# SHAP explainability
+shap>=0.44.0
+
+# Dynamic Time Warping
+fastdtw>=0.3.4
+
+# SSL certificate bundle (for web search / Open-Meteo API)
+certifi>=2024.0.0
+
+# HTML parsing for web search snippets (beautifulsoup4)
+beautifulsoup4>=4.12.0
+
