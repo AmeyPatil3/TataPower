@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1080" width="2400" height="1080">
+<defs>
+<style>text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; }</style>
+<marker id="ms" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#000"/></marker>
+<marker id="big" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="10" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#000"/></marker>
+</defs>
+<rect width="2400" height="1080" fill="#ffffff"/>
+<text x="1200" y="40" font-size="28" font-weight="bold" fill="#222" text-anchor="middle">TataPower · Offline Build vs Runtime Query</text>
+<rect x="40" y="70" width="2320" height="290" rx="14" fill="#fdf8ec" stroke="#e0b050" stroke-width="3"/>
+<rect x="40" y="70" width="190" height="290" rx="14" fill="#e0b050" stroke="#e0b050" stroke-width="3"/>
+<text x="135" y="205" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">OFFLINE</text>
+<text x="135" y="234" font-size="15" font-weight="normal" fill="#fff" text-anchor="middle">one-time build</text>
+<rect x="40" y="400" width="2320" height="640" rx="14" fill="#f1f8f7" stroke="#0f766e" stroke-width="3"/>
+<rect x="40" y="400" width="190" height="640" rx="14" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="135" y="705" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">RUNTIME</text>
+<text x="135" y="734" font-size="15" font-weight="normal" fill="#fff" text-anchor="middle">per question</text>
+<rect x="270" y="150" width="260" height="130" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<circle cx="270" cy="150" r="17" fill="#4a6fa5"/><text x="270" y="156" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="400.0" y="188" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Seasonal CSVs</text>
+<text x="400.0" y="214" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Load · weather · calendar</text>
+<text x="400.0" y="236" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">2018–2026, per season</text>
+<line x1="534" y1="215" x2="586" y2="215" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="590" y="150" width="340" height="130" rx="10" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<circle cx="590" cy="150" r="17" fill="#e0b050"/><text x="590" y="156" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="760.0" y="188" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Notebooks</text>
+<text x="760.0" y="214" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">EconML Causal Forest (ATE, HTE)</text>
+<text x="760.0" y="236" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">XGBoost + SHAP attributions</text>
+<line x1="934" y1="215" x2="986" y2="215" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="990" y="150" width="340" height="130" rx="10" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<circle cx="990" cy="150" r="17" fill="#e0b050"/><text x="990" y="156" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="1160.0" y="188" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Scripts</text>
+<text x="1160.0" y="214" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">ingest.py → load_data</text>
+<text x="1160.0" y="236" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">extract_and_populate.py → effects</text>
+<line x1="1334" y1="215" x2="1386" y2="215" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<path d="M1405.0,165 V275 A95.0,20 0 0 0 1595.0,275 V165 Z" fill="#bfe0f7" stroke="#4a6fa5" stroke-width="3"/>
+<ellipse cx="1500" cy="165" rx="95.0" ry="20" fill="#d6ecfa" stroke="#4a6fa5" stroke-width="3"/>
+<text x="1500" y="230" font-size="17" font-weight="bold" fill="#2e4a7a" text-anchor="middle">tatapower.db</text>
+<text x="1500" y="255" font-size="14" font-weight="normal" fill="#2e4a7a" text-anchor="middle">SQLite · 9 tables</text>
+<rect x="1700" y="130" width="620" height="190" rx="10" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="2010" y="162" font-size="20" font-weight="bold" fill="#0f766e" text-anchor="middle">What Gets Stored</text>
+<rect x="1724" y="190" width="14" height="14" fill="#4a6fa5"/><text x="1748" y="203" font-size="16" fill="#222"><tspan font-weight="bold">load_data</tspan> – 15-min load, weather, row-level HTE</text>
+<rect x="1724" y="220" width="14" height="14" fill="#0f766e"/><text x="1748" y="233" font-size="16" fill="#222"><tspan font-weight="bold">causal_effects</tspan> – Seasonal ATE + 95% CI, hourly HTE</text>
+<rect x="1724" y="250" width="14" height="14" fill="#0f766e"/><text x="1748" y="263" font-size="16" fill="#222"><tspan font-weight="bold">xai_results</tspan> – Global SHAP importances per season</text>
+<rect x="1724" y="280" width="14" height="14" fill="#bbb"/><text x="1748" y="293" font-size="16" fill="#222"><tspan font-weight="bold">Not used at runtime</tspan> – documents (RAG), predictions</text>
+<rect x="270" y="470" width="230" height="120" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<circle cx="270" cy="470" r="17" fill="#4a6fa5"/><text x="270" y="476" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="385.0" y="508" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Dashboard</text>
+<text x="385.0" y="534" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Pick a date or</text>
+<text x="385.0" y="556" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">ask a question</text>
+<line x1="504" y1="530" x2="546" y2="530" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="550" y="470" width="230" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="550" cy="470" r="17" fill="#0f766e"/><text x="550" y="476" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="665.0" y="508" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">API Server</text>
+<text x="665.0" y="534" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">POST /api/explain</text>
+<text x="665.0" y="556" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">POST /api/chat</text>
+<line x1="784" y1="530" x2="826" y2="530" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="830" y="470" width="250" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="830" cy="470" r="17" fill="#0f766e"/><text x="830" y="476" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="955.0" y="508" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Orchestrator</text>
+<text x="955.0" y="534" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">build_evidence_packet</text>
+<text x="955.0" y="556" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">target hour = peak by default</text>
+<text x="1215" y="446" font-size="16" font-style="italic" fill="#777" text-anchor="start">4 · Lookups</text>
+<rect x="1210" y="460" width="240" height="80" rx="8" fill="#fff" stroke="#5aa9a0" stroke-width="3"/>
+<text x="1330" y="494" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">DTW</text>
+<text x="1330" y="518" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Top-3 similar days</text>
+<line x1="1084" y1="530" x2="1206" y2="500" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<line x1="1454" y1="500" x2="1526" y2="730" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<rect x="1210" y="560" width="240" height="80" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<text x="1330" y="594" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Causal</text>
+<text x="1330" y="618" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">ATE + hourly + row HTE</text>
+<line x1="1084" y1="530" x2="1206" y2="600" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<line x1="1454" y1="600" x2="1526" y2="730" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<rect x="1210" y="660" width="240" height="80" rx="8" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="1330" y="694" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">SHAP</text>
+<text x="1330" y="718" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Top-4 features</text>
+<line x1="1084" y1="530" x2="1206" y2="700" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<line x1="1454" y1="700" x2="1526" y2="730" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<rect x="1210" y="760" width="240" height="80" rx="8" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<text x="1330" y="794" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Web</text>
+<text x="1330" y="818" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Open-Meteo + DuckDuckGo</text>
+<line x1="1084" y1="530" x2="1206" y2="800" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<line x1="1454" y1="800" x2="1526" y2="730" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<rect x="1210" y="860" width="240" height="80" rx="8" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<text x="1330" y="894" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">SQL Agent</text>
+<text x="1330" y="918" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Compare days / seasons</text>
+<line x1="1084" y1="530" x2="1206" y2="900" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<line x1="1454" y1="900" x2="1526" y2="730" stroke="#555" stroke-width="3" marker-end="url(#ms)"/>
+<rect x="1530" y="670" width="220" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="1530" cy="670" r="17" fill="#0f766e"/><text x="1530" y="676" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="1640.0" y="708" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Evidence Packet</text>
+<text x="1640.0" y="734" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">One JSON object</text>
+<text x="1640.0" y="756" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">every number sourced</text>
+<line x1="1754" y1="730" x2="1796" y2="730" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="1800" y="670" width="250" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<circle cx="1800" cy="670" r="17" fill="#0f766e"/><text x="1800" y="676" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="1925.0" y="708" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Local LLM</text>
+<text x="1925.0" y="734" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">gemma-4-e2b (LM Studio)</text>
+<text x="1925.0" y="756" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">Ollama · Groq · OpenAI</text>
+<line x1="2054" y1="730" x2="2096" y2="730" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="2100" y="640" width="230" height="180" rx="14" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+<circle cx="2100" cy="640" r="17" fill="#0f766e"/><text x="2100" y="646" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="2215" y="678" font-size="22" font-weight="bold" fill="#0f766e" text-anchor="middle">Answer</text>
+<rect x="2130" y="700" width="150" height="10" fill="#9fb3b0"/>
+<rect x="2130" y="722" width="170" height="10" fill="#9fb3b0"/>
+<rect x="2130" y="744" width="130" height="10" fill="#9fb3b0"/>
+<text x="2215" y="790" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">3–5 sentences</text>
+<text x="2215" y="810" font-size="14" font-weight="normal" fill="#777" text-anchor="middle">or offline synthesizer</text>
+<line x1="2215" y1="824" x2="2215" y2="900" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<rect x="1840" y="904" width="490" height="90" rx="10" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<text x="2085" y="940" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">Saved To SQLite</text>
+<text x="2085" y="966" font-size="15" font-weight="normal" fill="#666" text-anchor="middle">explanations + chat_messages</text>
+<path d="M1500,305 V372 H1400 V454" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="12 9" marker-end="url(#ms)"/>
+<text x="1415" y="396" font-size="14" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">lookups read SQLite</text>
+<rect x="270" y="700" width="790" height="130" rx="12" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="665" y="732" font-size="18" font-weight="bold" fill="#0f766e" text-anchor="middle">Evidence rules baked into the LLM prompt</text>
+<text x="290" y="766" font-size="16" fill="#333">• Every number must come from the packet</text>
+<text x="290" y="796" font-size="16" fill="#333">• DTW = curve shape only, not causation</text>
+<text x="675" y="766" font-size="16" fill="#333">• SHAP = model attribution, not causal effect</text>
+<text x="675" y="796" font-size="16" fill="#333">• CI crossing zero = uncertain effect</text>
+</svg>

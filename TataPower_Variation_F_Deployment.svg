@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1060" width="2400" height="1060">
+<defs><style>text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; }</style>
+<marker id="ms" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#000"/></marker>
+<marker id="mg" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#666"/></marker>
+</defs><rect width="2400" height="1060" fill="#fff"/>
+<text x="1200" y="44" font-size="30" font-weight="bold" fill="#222" text-anchor="middle">TataPower · Where Everything Runs</text>
+<rect x="40" y="100" width="380" height="430" rx="16" fill="#eef3fa" stroke="#4a6fa5" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="230" y="134" font-size="22" font-weight="bold" fill="#4a6fa5" text-anchor="middle">User's Browser</text>
+<rect x="480" y="100" width="1400" height="800" rx="16" fill="#f4faf9" stroke="#0f766e" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="1180" y="134" font-size="22" font-weight="bold" fill="#0f766e" text-anchor="middle">Application Host · Mac, or Ubuntu VM on Oracle Cloud</text>
+<rect x="1960" y="100" width="400" height="800" rx="16" fill="#fafafa" stroke="#777" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="2160" y="134" font-size="22" font-weight="bold" fill="#555" text-anchor="middle">Internet</text>
+<rect x="40" y="620" width="380" height="280" rx="16" fill="#fdf6e6" stroke="#e0b050" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="230" y="654" font-size="22" font-weight="bold" fill="#b58a20" text-anchor="middle">Developer Laptop</text>
+<rect x="70" y="170" width="320" height="200" rx="12" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<text x="230" y="208" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Web Dashboard</text>
+<text x="230" y="244" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">index.html + app.js</text>
+<text x="230" y="270" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">Load curve, HTE, SHAP charts</text>
+<text x="230" y="296" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">Evidence chat</text>
+<text x="230" y="410" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">Chart.js library is loaded</text>
+<text x="230" y="432" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">from a public CDN</text>
+<rect x="520" y="170" width="600" height="100" rx="12" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="820" y="208" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">Python HTTP Server · port 8000</text>
+<text x="820" y="238" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">serves the dashboard files and the /api endpoints</text>
+<rect x="1180" y="170" width="320" height="100" rx="12" fill="#fff" stroke="#777" stroke-width="3"/>
+<text x="1340" y="208" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">start.sh</text>
+<text x="1340" y="238" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">sets model + port, launches</text>
+<line x1="1176" y1="220" x2="1124" y2="220" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<line x1="394" y1="205" x2="516" y2="205" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<text x="455" y="192" font-size="14" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">request</text>
+<line x1="516" y1="245" x2="394" y2="245" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<text x="455" y="266" font-size="14" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">answer</text>
+<rect x="520" y="320" width="980" height="200" rx="12" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="1010" y="352" font-size="19" font-weight="bold" fill="#0f766e" text-anchor="middle">Explanation Orchestrator and services</text>
+<rect x="545" y="380" width="170" height="100" rx="10" fill="#fff" stroke="#5aa9a0" stroke-width="3"/>
+<text x="630" y="436" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">DTW</text>
+<rect x="735" y="380" width="170" height="100" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<text x="820" y="436" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">Causal</text>
+<rect x="925" y="380" width="170" height="100" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="1010" y="436" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">SHAP</text>
+<rect x="1115" y="380" width="170" height="100" rx="10" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<text x="1200" y="436" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">Web Search</text>
+<rect x="1305" y="380" width="170" height="100" rx="10" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<text x="1390" y="436" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">SQL Agent</text>
+<line x1="820" y1="274" x2="820" y2="316" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<path d="M540.0,610 V720 A100.0,18 0 0 0 740.0,720 V610 Z" fill="#bfe0f7" stroke="#4a6fa5" stroke-width="3"/>
+<ellipse cx="640" cy="610" rx="100.0" ry="18" fill="#d6ecfa" stroke="#4a6fa5" stroke-width="3"/>
+<text x="640" y="664" font-size="18" font-weight="bold" fill="#2e4a7a" text-anchor="middle">tatapower.db</text>
+<text x="640" y="690" font-size="14" font-weight="normal" fill="#2e4a7a" text-anchor="middle">SQLite · 9 tables</text>
+<line x1="640" y1="524" x2="640" y2="586" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<text x="660" y="560" font-size="14" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">read / write</text>
+<rect x="900" y="580" width="600" height="230" rx="12" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<text x="1200" y="616" font-size="21" font-weight="bold" fill="#222" text-anchor="middle">Local Model Servers</text>
+<rect x="930" y="640" width="260" height="70" rx="8" fill="#fdf6e6" stroke="#e0b050" stroke-width="2"/>
+<text x="1060" y="672" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">LM Studio</text>
+<text x="1060" y="696" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">port 1234 (Mac)</text>
+<rect x="1210" y="640" width="260" height="70" rx="8" fill="#fdf6e6" stroke="#e0b050" stroke-width="2"/>
+<text x="1340" y="672" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">Ollama</text>
+<text x="1340" y="696" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">port 11434 (Cloud VM)</text>
+<text x="1200" y="750" font-size="16" font-weight="normal" fill="#555" text-anchor="middle">model: gemma-4-e2b</text>
+<text x="1200" y="776" font-size="14" font-weight="normal" fill="#888" text-anchor="middle" font-style="italic">auto-detected, first one reachable is used</text>
+<line x1="1100" y1="524" x2="1100" y2="576" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<rect x="1560" y="170" width="290" height="220" rx="12" fill="#fff" stroke="#777" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1705" y="200" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">Configuration</text>
+<text x="1705" y="236" font-size="14" font-weight="normal" fill="#555" text-anchor="middle">LM_STUDIO_MODEL</text>
+<text x="1705" y="266" font-size="14" font-weight="normal" fill="#555" text-anchor="middle">PORT</text>
+<text x="1705" y="296" font-size="14" font-weight="normal" fill="#555" text-anchor="middle">GROQ_API_KEY (optional)</text>
+<text x="1705" y="326" font-size="14" font-weight="normal" fill="#555" text-anchor="middle">OPENAI_API_KEY (optional)</text>
+<text x="1705" y="372" font-size="13" font-weight="normal" fill="#999" text-anchor="middle" font-style="italic">environment variables</text>
+<rect x="1990" y="170" width="340" height="90" rx="10" fill="#fff" stroke="#777" stroke-width="3"/>
+<text x="2160" y="206" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Public CDN</text>
+<text x="2160" y="232" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">Chart.js script</text>
+<rect x="1990" y="330" width="340" height="80" rx="10" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<text x="2160" y="364" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Open-Meteo</text>
+<text x="2160" y="390" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">historical weather</text>
+<rect x="1990" y="440" width="340" height="80" rx="10" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<text x="2160" y="474" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">DuckDuckGo</text>
+<text x="2160" y="500" font-size="14" font-weight="normal" fill="#666" text-anchor="middle">search snippets</text>
+<rect x="1990" y="590" width="340" height="80" rx="10" fill="#fff" stroke="#bbb" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="2160" y="624" font-size="20" font-weight="bold" fill="#555" text-anchor="middle">Groq API</text>
+<text x="2160" y="650" font-size="14" font-weight="normal" fill="#888" text-anchor="middle">only if a key is set</text>
+<rect x="1990" y="700" width="340" height="80" rx="10" fill="#fff" stroke="#bbb" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="2160" y="734" font-size="20" font-weight="bold" fill="#555" text-anchor="middle">OpenAI API</text>
+<text x="2160" y="760" font-size="14" font-weight="normal" fill="#888" text-anchor="middle">only if a key is set</text>
+<line x1="1504" y1="420" x2="1986" y2="372" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<line x1="1504" y1="440" x2="1986" y2="480" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<text x="1740" y="520" font-size="14" font-weight="normal" fill="#555" text-anchor="middle" font-style="italic">web lookups</text>
+<line x1="1474" y1="730" x2="1986" y2="626" stroke="#666" stroke-width="3" marker-end="url(#mg)" stroke-dasharray="10 8"/>
+<line x1="1474" y1="760" x2="1986" y2="736" stroke="#666" stroke-width="3" marker-end="url(#mg)" stroke-dasharray="10 8"/>
+<path d="M1990,215 H1930 V70 H230 V166" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#mg)"/>
+<rect x="70" y="690" width="320" height="170" rx="12" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<text x="230" y="726" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Offline preparation</text>
+<text x="230" y="762" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">Jupyter notebooks</text>
+<text x="230" y="790" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">EconML · XGBoost + SHAP</text>
+<text x="230" y="818" font-size="16" font-weight="normal" fill="#666" text-anchor="middle">Loader scripts → SQLite file</text>
+<path d="M394,775 H440 V660 H536" fill="none" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<text x="450" y="810" font-size="14" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">database file</text>
+<text x="450" y="830" font-size="14" font-weight="normal" fill="#555" text-anchor="start" font-style="italic">shipped in the repo</text>
+<text x="1200" y="990" font-size="17" font-weight="normal" fill="#888" text-anchor="middle" font-style="italic">Everything except weather lookups and optional cloud LLMs stays on the host, so private data never leaves the machine by default.</text>
+</svg>

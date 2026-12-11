@@ -1,0 +1,344 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1330" width="2560" height="1330">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; }
+      .ttl { font-size: 28px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .lab { font-size: 28px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .labr { font-size: 28px; font-weight: bold; fill: #0f766e; text-anchor: middle; }
+      .sub { font-size: 20px; fill: #777; text-anchor: middle; }
+      .cap { font-size: 19px; font-style: italic; fill: #888; text-anchor: middle; }
+      .row { font-size: 21px; fill: #222; }
+      .rowc { font-size: 20px; fill: #222; text-anchor: middle; }
+      .rowb { font-size: 20px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .rows { font-size: 16px; fill: #777; text-anchor: middle; }
+      .bt { font-size: 22px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .num { fill: #0f766e; }
+      .sm { font-size: 18px; fill: #222; text-anchor: middle; }
+      .smb { font-size: 18px; font-weight: bold; fill: #222; text-anchor: middle; }
+      .tiny { font-size: 16px; fill: #333; }
+      .cl { font-size: 15px; fill: #222; text-anchor: middle; }
+      .clb { font-size: 19px; font-weight: bold; fill: #0f766e; text-anchor: middle; }
+    </style>
+    <marker id="big" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="10" refY="11" orient="auto">
+      <path d="M0,0 L22,11 L0,22 z" fill="#000"/>
+    </marker>
+    <marker id="ms" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="8" orient="auto">
+      <path d="M0,0 L16,8 L0,16 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <rect width="2560" height="1330" fill="#ffffff"/>
+
+  <!-- dashed connectors (behind everything) -->
+  <g fill="none" stroke="#333" stroke-width="3" stroke-dasharray="12 9">
+    <path d="M885,525 L450,588"/>
+    <path d="M1290,520 L1368,588"/>
+    <path d="M1800,330 H1830 V555 H2210 V588"/>
+  </g>
+
+  <!-- ============ TOP ROW ============ -->
+  <!-- 1. Raw data stack -->
+  <rect x="40" y="128" width="235" height="220" rx="6" fill="#d9d9d9" stroke="#777" stroke-width="2"/>
+  <text x="52" y="153" font-size="20" font-weight="bold" fill="#333">Calendar Flags</text>
+  <rect x="72" y="160" width="235" height="220" rx="6" fill="#9fb3d9" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="84" y="185" font-size="20" font-weight="bold" fill="#333">Weather Data</text>
+  <rect x="104" y="192" width="235" height="220" rx="6" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2.5"/>
+  <text x="116" y="217" font-size="20" font-weight="bold" fill="#333">Load Data</text>
+  <polyline fill="none" stroke="#2e4a7a" stroke-width="2.5" stroke-linejoin="round"
+    points="128,388 134,330 140,282 146,300 152,370 158,385 164,330 170,280 176,296 182,372 188,388 194,330 200,270 206,290 212,372 218,386 224,330 230,268 236,288 242,372 248,386 254,332 260,300 266,310 272,370 278,388 284,350 290,332 296,340 302,365"/>
+  <text x="190" y="466" class="lab">Raw Data</text>
+  <text x="190" y="518" class="sub">Seasonal CSVs · 2018–2026</text>
+
+  <line x1="348" y1="275" x2="372" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 2. Offline modelling panel -->
+  <rect x="390" y="40" width="310" height="480" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+  <text x="545" y="92" class="ttl">Offline Modelling</text>
+  <text x="545" y="122" class="cap">Jupyter Notebooks</text>
+  <g stroke="#ccc" stroke-width="2" fill="#fff">
+    <rect x="412" y="145" width="266" height="76" rx="4"/>
+    <rect x="412" y="236" width="266" height="76" rx="4"/>
+    <rect x="412" y="327" width="266" height="76" rx="4"/>
+  </g>
+  <rect x="412" y="145" width="10" height="76" fill="#4a6fa5"/>
+  <rect x="412" y="236" width="10" height="76" fill="#0f766e"/>
+  <rect x="412" y="327" width="10" height="76" fill="#e0b050"/>
+  <text x="556" y="177" class="rowb">EconML Causal Forest</text>
+  <text x="556" y="203" class="rows">ATE + hourly + row-level HTE</text>
+  <text x="556" y="268" class="rowb">XGBoost + SHAP</text>
+  <text x="556" y="294" class="rows">Feature attributions</text>
+  <text x="556" y="359" class="rowb">Season × Year Runs</text>
+  <text x="556" y="385" class="rows">4 seasons × years</text>
+  <line x1="545" y1="410" x2="545" y2="430" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+  <text x="545" y="462" class="rowc" font-weight="bold" fill="#0f766e">Result CSVs + HTE Columns</text>
+  <text x="545" y="490" class="cap">Run offline, not at query time</text>
+
+  <line x1="708" y1="275" x2="742" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 3. SQLite store -->
+  <path d="M810,190 V340 A75,22 0 0 0 960,340 V190 Z" fill="#bfe0f7" stroke="#4a6fa5" stroke-width="3"/>
+  <path d="M810,240 A75,22 0 0 0 960,240" fill="none" stroke="#4a6fa5" stroke-width="3"/>
+  <path d="M810,290 A75,22 0 0 0 960,290" fill="none" stroke="#4a6fa5" stroke-width="3"/>
+  <ellipse cx="885" cy="190" rx="75" ry="22" fill="#d6ecfa" stroke="#4a6fa5" stroke-width="3"/>
+  <text x="885" y="232" font-size="18" font-weight="bold" fill="#2e4a7a" text-anchor="middle">load_data</text>
+  <text x="885" y="282" font-size="17" font-weight="bold" fill="#2e4a7a" text-anchor="middle">causal_effects</text>
+  <text x="885" y="330" font-size="18" font-weight="bold" fill="#2e4a7a" text-anchor="middle">xai_results</text>
+  <text x="885" y="466" class="lab">SQLite Store</text>
+  <text x="885" y="518" class="sub">tatapower.db · 9 Tables</text>
+
+  <line x1="1018" y1="275" x2="1052" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 4. Evidence services panel -->
+  <rect x="1070" y="40" width="440" height="480" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+  <text x="1290" y="92" class="ttl">Evidence Services</text>
+  <text x="1290" y="122" class="cap">Python Backend · Five Lookups</text>
+  <g stroke="#ccc" stroke-width="2" fill="#fff">
+    <rect x="1092" y="140" width="396" height="62" rx="4"/>
+    <rect x="1092" y="214" width="396" height="62" rx="4"/>
+    <rect x="1092" y="288" width="396" height="62" rx="4"/>
+    <rect x="1092" y="362" width="396" height="62" rx="4"/>
+    <rect x="1092" y="436" width="396" height="62" rx="4"/>
+  </g>
+  <rect x="1092" y="140" width="10" height="62" fill="#5aa9a0"/>
+  <rect x="1092" y="214" width="10" height="62" fill="#4a6fa5"/>
+  <rect x="1092" y="288" width="10" height="62" fill="#0f766e"/>
+  <rect x="1092" y="362" width="10" height="62" fill="#8fb996"/>
+  <rect x="1092" y="436" width="10" height="62" fill="#e0b050"/>
+  <text x="1125" y="167" class="row" font-weight="bold">Dynamic Time Warping</text>
+  <text x="1125" y="190" class="tiny" fill="#777">Top-3 similar days, no future leakage</text>
+  <text x="1125" y="241" class="row" font-weight="bold">Causal Effects</text>
+  <text x="1125" y="264" class="tiny" fill="#777">Seasonal ATE + hourly &amp; row-level HTE</text>
+  <text x="1125" y="315" class="row" font-weight="bold">SHAP Importances</text>
+  <text x="1125" y="338" class="tiny" fill="#777">Top-4 global features (XGBoost)</text>
+  <text x="1125" y="389" class="row" font-weight="bold">Web Search</text>
+  <text x="1125" y="412" class="tiny" fill="#777">Open-Meteo + DuckDuckGo, cached</text>
+  <text x="1125" y="463" class="row" font-weight="bold">Safe SQL Agent</text>
+  <text x="1125" y="486" class="tiny" fill="#777">Validated intent → read-only SELECT</text>
+
+  <line x1="1518" y1="275" x2="1552" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 5. Evidence Packet stack -->
+  <rect x="1570" y="194" width="190" height="215" rx="4" fill="#b8e3de" stroke="#7cc4bb" stroke-width="2"/>
+  <rect x="1590" y="177" width="190" height="215" rx="4" fill="#d9f2ef" stroke="#7cc4bb" stroke-width="2"/>
+  <rect x="1610" y="160" width="190" height="215" rx="4" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+  <text x="1705" y="208" font-size="28" font-weight="bold" fill="#0f766e" text-anchor="middle">{ JSON }</text>
+  <g>
+    <rect x="1630" y="238" width="34" height="10" fill="#0f766e"/><rect x="1674" y="238" width="70" height="10" fill="#ddd"/>
+    <rect x="1630" y="264" width="34" height="10" fill="#0f766e"/><rect x="1674" y="264" width="55" height="10" fill="#ddd"/>
+    <rect x="1630" y="290" width="34" height="10" fill="#0f766e"/><rect x="1674" y="290" width="85" height="10" fill="#ddd"/>
+    <rect x="1630" y="316" width="34" height="10" fill="#0f766e"/><rect x="1674" y="316" width="62" height="10" fill="#ddd"/>
+    <rect x="1630" y="342" width="34" height="10" fill="#0f766e"/><rect x="1674" y="342" width="76" height="10" fill="#ddd"/>
+  </g>
+  <text x="1695" y="466" class="labr">Evidence Packet</text>
+  <text x="1695" y="518" class="sub">Built By Orchestrator</text>
+
+  <line x1="1812" y1="275" x2="1846" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 6. Local LLM panel -->
+  <rect x="1862" y="40" width="270" height="480" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+  <text x="1997" y="92" class="ttl">Local LLM</text>
+  <text x="1997" y="122" class="cap">gemma-4-e2b · LM Studio</text>
+  <g stroke="#0f766e" stroke-width="4">
+    <line x1="1957" y1="172" x2="1957" y2="190"/><line x1="1977" y1="172" x2="1977" y2="190"/><line x1="1997" y1="172" x2="1997" y2="190"/><line x1="2017" y1="172" x2="2017" y2="190"/><line x1="2037" y1="172" x2="2037" y2="190"/>
+    <line x1="1957" y1="310" x2="1957" y2="328"/><line x1="1977" y1="310" x2="1977" y2="328"/><line x1="1997" y1="310" x2="1997" y2="328"/><line x1="2017" y1="310" x2="2017" y2="328"/><line x1="2037" y1="310" x2="2037" y2="328"/>
+    <line x1="1919" y1="210" x2="1937" y2="210"/><line x1="1919" y1="230" x2="1937" y2="230"/><line x1="1919" y1="250" x2="1937" y2="250"/><line x1="1919" y1="270" x2="1937" y2="270"/><line x1="1919" y1="290" x2="1937" y2="290"/>
+    <line x1="2057" y1="210" x2="2075" y2="210"/><line x1="2057" y1="230" x2="2075" y2="230"/><line x1="2057" y1="250" x2="2075" y2="250"/><line x1="2057" y1="270" x2="2075" y2="270"/><line x1="2057" y1="290" x2="2075" y2="290"/>
+  </g>
+  <rect x="1937" y="190" width="120" height="120" rx="12" fill="#d9f2ef" stroke="#0f766e" stroke-width="4"/>
+  <text x="1997" y="262" font-size="32" font-weight="bold" fill="#0f766e" text-anchor="middle">LLM</text>
+  <text x="1997" y="372" font-size="19" fill="#222" text-anchor="middle">Reads The Evidence Packet</text>
+  <text x="1997" y="400" font-size="19" fill="#222" text-anchor="middle">Writes One Paragraph</text>
+  <text x="1997" y="446" font-size="16" fill="#777" text-anchor="middle">Fallbacks: Ollama, Groq, OpenAI</text>
+  <text x="1997" y="470" font-size="16" fill="#777" text-anchor="middle">then offline synthesizer</text>
+
+  <line x1="2140" y1="275" x2="2178" y2="275" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+
+  <!-- 7. Dashboard panel -->
+  <rect x="2194" y="40" width="326" height="480" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+  <text x="2357" y="92" class="ttl">Web Dashboard</text>
+  <text x="2357" y="122" class="cap">Chart.js · REST /api</text>
+  <g stroke="#ccc" stroke-width="2" fill="#fff">
+    <rect x="2216" y="140" width="282" height="74" rx="4"/>
+    <rect x="2216" y="226" width="282" height="74" rx="4"/>
+    <rect x="2216" y="312" width="282" height="74" rx="4"/>
+    <rect x="2216" y="398" width="282" height="74" rx="4"/>
+  </g>
+  <rect x="2216" y="140" width="10" height="74" fill="#4a6fa5"/>
+  <rect x="2216" y="226" width="10" height="74" fill="#0f766e"/>
+  <rect x="2216" y="312" width="10" height="74" fill="#e0b050"/>
+  <rect x="2216" y="398" width="10" height="74" fill="#7cc4bb"/>
+  <text x="2362" y="170" class="rowb">Load Curve + DTW</text>
+  <text x="2362" y="196" class="rows">96 intervals per day</text>
+  <text x="2362" y="256" class="rowb">Diurnal HTE Chart</text>
+  <text x="2362" y="282" class="rows">Temperature · Humidity</text>
+  <text x="2362" y="342" class="rowb">SHAP Importance</text>
+  <text x="2362" y="368" class="rows">Season-wise bars</text>
+  <text x="2362" y="428" class="rowb">Evidence Chat</text>
+  <text x="2362" y="454" class="rows">Saved to chat_messages</text>
+  <text x="2357" y="500" class="cap">Final Output</text>
+
+  <!-- ============ BOTTOM DETAIL PANELS ============ -->
+  <!-- Panel 1 -->
+  <rect x="40" y="588" width="815" height="588" rx="6" fill="#fdfdfd" stroke="#333" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="447" y="640" class="ttl">Inside The Data Layer: Population And Schema</text>
+
+  <rect x="64" y="660" width="371" height="468" rx="10" fill="#fff" stroke="#bbb" stroke-width="3"/>
+  <text x="250" y="704" font-size="26" font-weight="bold" fill="#2e4a7a" text-anchor="middle">Population Scripts</text>
+  <rect x="94" y="728" width="311" height="70" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="250" y="758" class="smb">Seasonal CSVs</text>
+  <text x="250" y="782" class="rows">Load, weather, calendar, row-level HTE</text>
+  <line x1="250" y1="802" x2="250" y2="826" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+  <rect x="94" y="830" width="311" height="70" rx="8" fill="#fff" stroke="#777" stroke-width="2"/>
+  <text x="250" y="860" class="smb">ingest.py</text>
+  <text x="250" y="884" class="rows">Writes 15-min rows to load_data</text>
+  <line x1="250" y1="904" x2="250" y2="928" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+  <rect x="94" y="932" width="311" height="70" rx="8" fill="#fff" stroke="#777" stroke-width="2"/>
+  <text x="250" y="962" class="smb">extract_and_populate.py</text>
+  <text x="250" y="986" class="rows">Fills causal_effects and xai_results</text>
+  <line x1="250" y1="1006" x2="250" y2="1030" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+  <rect x="94" y="1034" width="311" height="56" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+  <text x="250" y="1068" font-size="20" font-weight="bold" fill="#0f766e" text-anchor="middle">tatapower.db (SQLite)</text>
+  <text x="250" y="1115" class="rows">One-time offline load</text>
+
+  <rect x="458" y="660" width="371" height="468" rx="10" fill="#fff" stroke="#bbb" stroke-width="3"/>
+  <text x="643" y="704" font-size="26" font-weight="bold" fill="#0f766e" text-anchor="middle">Nine Tables</text>
+  <g font-size="16" fill="#555">
+    <rect x="480" y="728" width="14" height="14" fill="#4a6fa5"/><text x="504" y="741"><tspan font-weight="bold" fill="#222">load_data</tspan> – 15-min load, weather, HTE</text>
+    <rect x="480" y="772" width="14" height="14" fill="#0f766e"/><text x="504" y="785"><tspan font-weight="bold" fill="#222">causal_effects</tspan> – ATE and hourly HTE</text>
+    <rect x="480" y="816" width="14" height="14" fill="#0f766e"/><text x="504" y="829"><tspan font-weight="bold" fill="#222">xai_results</tspan> – SHAP attributions</text>
+    <rect x="480" y="860" width="14" height="14" fill="#5aa9a0"/><text x="504" y="873"><tspan font-weight="bold" fill="#222">dtw_matches</tspan> – similar-day cache</text>
+    <rect x="480" y="904" width="14" height="14" fill="#8fb996"/><text x="504" y="917"><tspan font-weight="bold" fill="#222">web_context</tspan> – web evidence cache</text>
+    <rect x="480" y="948" width="14" height="14" fill="#e0b050"/><text x="504" y="961"><tspan font-weight="bold" fill="#222">explanations</tspan> – LLM audit log</text>
+    <rect x="480" y="992" width="14" height="14" fill="#e0b050"/><text x="504" y="1005"><tspan font-weight="bold" fill="#222">chat_messages</tspan> – dashboard chat</text>
+    <rect x="480" y="1036" width="14" height="14" fill="#ccc"/><text x="504" y="1049"><tspan font-weight="bold" fill="#999">documents</tspan> – RAG corpus (unused)</text>
+    <rect x="480" y="1080" width="14" height="14" fill="#ccc"/><text x="504" y="1093"><tspan font-weight="bold" fill="#999">predictions</tspan> – residuals (unused)</text>
+  </g>
+
+  <!-- Panel 2 -->
+  <rect x="885" y="588" width="965" height="588" rx="6" fill="#fdfdfd" stroke="#333" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="1367" y="640" class="ttl">Inside The Evidence Services: How Each Source Is Produced</text>
+
+  <g fill="#fff" stroke="#bbb" stroke-width="3">
+    <rect x="902" y="675" width="175" height="453" rx="10"/>
+    <rect x="1091" y="675" width="175" height="453" rx="10"/>
+    <rect x="1280" y="675" width="175" height="453" rx="10"/>
+    <rect x="1469" y="675" width="175" height="453" rx="10"/>
+    <rect x="1658" y="675" width="175" height="453" rx="10"/>
+  </g>
+  <text x="989" y="712" class="bt"><tspan class="num">1</tspan> DTW</text>
+  <text x="1178" y="712" class="bt"><tspan class="num">2</tspan> Causal</text>
+  <text x="1367" y="712" class="bt"><tspan class="num">3</tspan> SHAP</text>
+  <text x="1556" y="712" class="bt"><tspan class="num">4</tspan> Web</text>
+  <text x="1745" y="712" class="bt"><tspan class="num">5</tspan> SQL</text>
+
+  <!-- 1 DTW icon -->
+  <polyline fill="none" stroke="#4a6fa5" stroke-width="3" points="930,780 945,752 960,780 975,752 990,780 1005,752 1020,780 1035,752 1050,780"/>
+  <polyline fill="none" stroke="#0f766e" stroke-width="3" points="930,812 948,786 966,812 984,786 1002,812 1020,786 1038,812 1050,796"/>
+  <g stroke="#999" stroke-width="1.5" stroke-dasharray="3 3"><line x1="960" y1="780" x2="966" y2="812"/><line x1="990" y1="780" x2="984" y2="812"/><line x1="1020" y1="780" x2="1020" y2="812"/></g>
+  <text x="989" y="860" class="clb">fastdtw</text>
+  <text x="989" y="892" class="cl">96-point day curve</text>
+  <text x="989" y="918" class="cl">Min-max normalised</text>
+  <text x="989" y="944" class="cl">Top-3 closest days</text>
+  <text x="989" y="970" class="cl">Future dates masked</text>
+  <text x="989" y="996" class="cl">Cached in SQLite</text>
+  <text x="989" y="1085" class="rows">Shape match,</text>
+  <text x="989" y="1106" class="rows">not causation</text>
+
+  <!-- 2 Causal icon: ATE bar + HTE bars -->
+  <line x1="1120" y1="800" x2="1236" y2="800" stroke="#999" stroke-width="2"/>
+  <rect x="1124" y="764" width="22" height="36" fill="#0f766e"/>
+  <rect x="1160" y="772" width="14" height="28" fill="#f2c94c"/><rect x="1180" y="758" width="14" height="42" fill="#f0a58a"/><rect x="1200" y="782" width="14" height="18" fill="#6bbfb5"/><rect x="1220" y="768" width="14" height="32" fill="#7fbfe6"/>
+  <text x="1178" y="860" class="clb">EconML output</text>
+  <text x="1178" y="892" class="cl">ATE + 95% CI</text>
+  <text x="1178" y="918" class="cl">Hourly HTE curves</text>
+  <text x="1178" y="944" class="cl">Row-level HTE</text>
+  <text x="1178" y="970" class="cl">Temp · RH · Office</text>
+  <text x="1178" y="996" class="cl">Calendar effects</text>
+  <text x="1178" y="1085" class="rows">Read from SQLite,</text>
+  <text x="1178" y="1106" class="rows">not refit live</text>
+
+  <!-- 3 SHAP icon -->
+  <rect x="1312" y="754" width="90" height="12" fill="#0f766e"/>
+  <rect x="1312" y="772" width="64" height="12" fill="#4a6fa5"/>
+  <rect x="1312" y="790" width="104" height="12" fill="#0f766e"/>
+  <rect x="1312" y="808" width="42" height="12" fill="#4a6fa5"/>
+  <text x="1367" y="860" class="clb">XGBoost</text>
+  <text x="1367" y="892" class="cl">Global SHAP values</text>
+  <text x="1367" y="918" class="cl">Per season</text>
+  <text x="1367" y="944" class="cl">Top-4 features sent</text>
+  <text x="1367" y="970" class="cl">Saved in xai_results</text>
+  <text x="1367" y="1085" class="rows">Explains the model,</text>
+  <text x="1367" y="1106" class="rows">not causation</text>
+
+  <!-- 4 Web icon -->
+  <circle cx="1546" cy="782" r="22" fill="none" stroke="#333" stroke-width="4"/>
+  <line x1="1562" y1="798" x2="1584" y2="820" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <text x="1556" y="860" class="clb">3-step lookup</text>
+  <text x="1556" y="892" class="cl">1. web_context cache</text>
+  <text x="1556" y="918" class="cl">2. Open-Meteo archive</text>
+  <text x="1556" y="944" class="cl">3. DuckDuckGo</text>
+  <text x="1556" y="970" class="cl">Results re-cached</text>
+  <text x="1556" y="1085" class="rows">Date-specific</text>
+  <text x="1556" y="1106" class="rows">weather context</text>
+
+  <!-- 5 SQL icon -->
+  <path d="M1718,756 V806 A27,8 0 0 0 1772,806 V756 Z" fill="#bfe0f7" stroke="#4a6fa5" stroke-width="3"/>
+  <ellipse cx="1745" cy="756" rx="27" ry="8" fill="#d6ecfa" stroke="#4a6fa5" stroke-width="3"/>
+  <text x="1745" y="860" class="clb">Pydantic guard</text>
+  <text x="1745" y="892" class="cl">Rule-based intent</text>
+  <text x="1745" y="918" class="cl">QueryIntent schema</text>
+  <text x="1745" y="944" class="cl">Param. SELECT</text>
+  <text x="1745" y="970" class="cl">Compare days/seasons</text>
+  <text x="1745" y="1085" class="rows">Read-only,</text>
+  <text x="1745" y="1106" class="rows">no raw SQL from LLM</text>
+
+  <text x="1367" y="1157" class="cap">Orchestrator merges all sources into one evidence packet per question</text>
+
+  <!-- Panel 3 -->
+  <rect x="1883" y="588" width="654" height="588" rx="6" fill="#fdfdfd" stroke="#333" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="2210" y="640" class="ttl">Inside The Packet: From Evidence To Words</text>
+  <rect x="1908" y="675" width="292" height="453" rx="10" fill="#fff" stroke="#bbb" stroke-width="3"/>
+  <rect x="2240" y="675" width="272" height="453" rx="10" fill="#fff" stroke="#bbb" stroke-width="3"/>
+  <text x="2054" y="718" class="bt"><tspan class="num">1</tspan>  Packet Fields</text>
+  <text x="2376" y="718" class="bt"><tspan class="num">2</tspan>  Generate Answer</text>
+  <line x1="2204" y1="900" x2="2218" y2="900" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+
+  <text x="1926" y="762" font-size="30" fill="#777" font-family="Courier New, monospace">{</text>
+  <g font-size="16" fill="#222">
+    <circle cx="1950" cy="790" r="7" fill="#7cc4bb"/><text x="1968" y="796">observed_metrics</text>
+    <circle cx="1950" cy="830" r="7" fill="#e0b050"/><text x="1968" y="836">tuple_level_hte</text>
+    <circle cx="1950" cy="870" r="7" fill="#0f766e"/><text x="1968" y="876">causal_estimates_econml_ate</text>
+    <circle cx="1950" cy="910" r="7" fill="#0f766e"/><text x="1968" y="916">hourly_hte_sensitivity</text>
+    <circle cx="1950" cy="950" r="7" fill="#5aa9a0"/><text x="1968" y="956">dtw_top_similar_days</text>
+    <circle cx="1950" cy="990" r="7" fill="#4a6fa5"/><text x="1968" y="996">xai_prediction_attributions</text>
+    <circle cx="1950" cy="1030" r="7" fill="#8fb996"/><text x="1968" y="1036">live_web_evidence</text>
+  </g>
+  <text x="1926" y="1080" font-size="30" fill="#777" font-family="Courier New, monospace">}</text>
+  <text x="2054" y="1112" class="rows">+ date, hour, season, calendar flags</text>
+
+  <!-- LLM provider chain -->
+  <g stroke-width="2" fill="#fff" stroke="#777">
+    <rect x="2262" y="742" width="228" height="38" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+    <rect x="2262" y="790" width="228" height="38" rx="8"/>
+    <rect x="2262" y="838" width="228" height="38" rx="8"/>
+    <rect x="2262" y="886" width="228" height="38" rx="8"/>
+    <rect x="2262" y="934" width="228" height="38" rx="8" fill="#f7f7f7" stroke-dasharray="6 4"/>
+  </g>
+  <text x="2376" y="767" class="smb">LM Studio (gemma-4-e2b)</text>
+  <text x="2376" y="815" class="sm">Ollama</text>
+  <text x="2376" y="863" class="sm">Groq (if key set)</text>
+  <text x="2376" y="911" class="sm">OpenAI (if key set)</text>
+  <text x="2376" y="959" class="sm" fill="#777">Offline synthesizer</text>
+  
+  <line x1="2376" y1="976" x2="2376" y2="996" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+  <rect x="2260" y="1002" width="232" height="86" rx="14" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+  <rect x="2280" y="1020" width="100" height="10" fill="#0f766e"/>
+  <rect x="2280" y="1040" width="192" height="10" fill="#bbb"/>
+  <rect x="2280" y="1060" width="150" height="10" fill="#bbb"/>
+  <text x="2376" y="1112" class="rows">3–5 sentences, evidence-grounded</text>
+  <text x="2210" y="1157" class="cap">First reachable LLM wins; answer + packet saved to explanations</text>
+
+  <!-- ============ SUMMARY BANNER ============ -->
+  <rect x="104" y="1235" width="2352" height="72" rx="24" fill="#d9f2ef" stroke="#0f766e" stroke-width="4"/>
+  <text x="1280" y="1282" font-size="28" font-weight="bold" text-anchor="middle" xml:space="preserve"><tspan fill="#0f766e">Explanation Pipeline: </tspan><tspan fill="#222">EconML + SHAP → SQLite → DTW, Causal, Web, SQL Evidence → JSON Packet → Local LLM → </tspan><tspan fill="#0f766e">Dashboard</tspan></text>
+</svg>

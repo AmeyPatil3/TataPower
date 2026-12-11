@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1030" width="2400" height="1030">
+<defs><style>text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; }</style>
+<marker id="big" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="10" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#000"/></marker></defs>
+<rect width="2400" height="1030" fill="#fff"/>
+<text x="1200" y="52" font-size="34" font-weight="bold" fill="#222" text-anchor="middle">Proposed Approach: Explaining Why Power Demand Changes</text>
+<text x="1200" y="86" font-size="20" font-weight="normal" fill="#777" text-anchor="middle" font-style="italic">Find the real causes first, then let a language model put them into words</text>
+<rect x="80" y="120" width="400" height="430" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="80" y="120" width="400" height="12" rx="6" fill="#4a6fa5"/>
+<circle cx="124" cy="176" r="26" fill="#4a6fa5"/><text x="124" y="186" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="302.0" y="188" font-size="27" font-weight="bold" fill="#222" text-anchor="middle">Gather History</text>
+<rect x="210.0" y="228" width="120" height="110" rx="6" fill="#9fb3d9" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="230.0" y="246" width="120" height="110" rx="6" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2.5"/>
+<polyline fill="none" stroke="#2e4a7a" stroke-width="3" points="242.0,330 256.0,280 270.0,320 284.0,270 298.0,320 312.0,286 336.0,330"/>
+<text x="280.0" y="400" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Past demand readings</text>
+<text x="280.0" y="432" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Weather and calendar</text>
+<text x="280.0" y="464" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Sorted by season</text>
+<line x1="488" y1="335" x2="532" y2="335" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+<rect x="540" y="120" width="400" height="430" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="540" y="120" width="400" height="12" rx="6" fill="#0f766e"/>
+<circle cx="584" cy="176" r="26" fill="#0f766e"/><text x="584" y="186" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="762.0" y="188" font-size="27" font-weight="bold" fill="#222" text-anchor="middle">Find Real Drivers</text>
+<line x1="660.0" y1="345" x2="820.0" y2="345" stroke="#999" stroke-width="2"/>
+<rect x="668.0" y="275" width="28" height="70" fill="#f2c94c"/>
+<rect x="708.0" y="305" width="28" height="40" fill="#6bbfb5"/>
+<rect x="748.0" y="240" width="28" height="105" fill="#f0a58a"/>
+<rect x="788.0" y="285" width="28" height="60" fill="#7fbfe6"/>
+<text x="740.0" y="400" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">How much demand shifts with</text>
+<text x="740.0" y="432" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">heat, humidity and holidays</text>
+<text x="740.0" y="464" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Season-wide and hour by hour</text>
+<line x1="948" y1="335" x2="992" y2="335" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+<rect x="1000" y="120" width="400" height="430" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="1000" y="120" width="400" height="12" rx="6" fill="#5aa9a0"/>
+<circle cx="1044" cy="176" r="26" fill="#5aa9a0"/><text x="1044" y="186" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="1222.0" y="188" font-size="27" font-weight="bold" fill="#222" text-anchor="middle">Add Evidence</text>
+<rect x="1104.0" y="250" width="60" height="90" rx="8" fill="#fff" stroke="#5aa9a0" stroke-width="3"/>
+<rect x="1172.0" y="250" width="60" height="90" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="1240.0" y="250" width="60" height="90" rx="8" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<polyline fill="none" stroke="#5aa9a0" stroke-width="3" points="1112.0,300 1124.0,278 1136.0,300 1148.0,278 1158.0,294"/>
+<rect x="1174.0" y="274" width="34" height="9" fill="#4a6fa5"/>
+<rect x="1174.0" y="292" width="24" height="9" fill="#4a6fa5"/>
+<rect x="1174.0" y="310" width="40" height="9" fill="#4a6fa5"/>
+<circle cx="1262.0" cy="286" r="12" fill="none" stroke="#333" stroke-width="3.5"/><line x1="1271.0" y1="295" x2="1282.0" y2="308" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+<text x="1200.0" y="400" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Similar past days</text>
+<text x="1200.0" y="432" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">What the model relied on</text>
+<text x="1200.0" y="464" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Weather and news for the date</text>
+<line x1="1408" y1="335" x2="1452" y2="335" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+<rect x="1460" y="120" width="400" height="430" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="1460" y="120" width="400" height="12" rx="6" fill="#8fb996"/>
+<circle cx="1504" cy="176" r="26" fill="#8fb996"/><text x="1504" y="186" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="1682.0" y="188" font-size="27" font-weight="bold" fill="#222" text-anchor="middle">Bundle A Fact Sheet</text>
+<rect x="1598.0" y="224" width="124" height="134" rx="6" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<text x="1660.0" y="254" font-size="20" font-weight="bold" fill="#0f766e" text-anchor="middle">{ JSON }</text>
+<rect x="1616.0" y="276" width="26" height="9" fill="#0f766e"/><rect x="1648.0" y="276" width="48" height="9" fill="#ddd"/>
+<rect x="1616.0" y="296" width="26" height="9" fill="#0f766e"/><rect x="1648.0" y="296" width="36" height="9" fill="#ddd"/>
+<rect x="1616.0" y="316" width="26" height="9" fill="#0f766e"/><rect x="1648.0" y="316" width="54" height="9" fill="#ddd"/>
+<rect x="1616.0" y="336" width="26" height="9" fill="#0f766e"/><rect x="1648.0" y="336" width="42" height="9" fill="#ddd"/>
+<text x="1660.0" y="400" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">All findings in one summary</text>
+<text x="1660.0" y="432" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">The only material the</text>
+<text x="1660.0" y="464" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">language model may use</text>
+<line x1="1868" y1="335" x2="1912" y2="335" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+<rect x="1920" y="120" width="400" height="430" rx="18" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="1920" y="120" width="400" height="12" rx="6" fill="#e0b050"/>
+<circle cx="1964" cy="176" r="26" fill="#e0b050"/><text x="1964" y="186" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="2142.0" y="188" font-size="27" font-weight="bold" fill="#222" text-anchor="middle">Explain In Words</text>
+<rect x="2040.0" y="232" width="160" height="92" rx="16" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+<polygon points="2062.0,324 2090.0,324 2056.0,352" fill="#d9f2ef" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/><rect x="2060.0" y="320" width="28" height="6" fill="#d9f2ef"/>
+<rect x="2060.0" y="252" width="70" height="10" fill="#0f766e"/>
+<rect x="2060.0" y="274" width="124" height="10" fill="#bbb"/>
+<rect x="2060.0" y="296" width="96" height="10" fill="#bbb"/>
+<text x="2120.0" y="400" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">A local language model</text>
+<text x="2120.0" y="432" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">writes a short paragraph</text>
+<text x="2120.0" y="464" font-size="21" font-weight="normal" fill="#333" text-anchor="middle">Backup writer if it is offline</text>
+<path d="M80,572 V590 H940 V572" fill="none" stroke="#4a6fa5" stroke-width="4"/>
+<text x="510.0" y="624" font-size="22" font-weight="bold" fill="#4a6fa5" text-anchor="middle">Prepared once, in advance</text>
+<path d="M1000,572 V590 H2320 V572" fill="none" stroke="#0f766e" stroke-width="4"/>
+<text x="1660.0" y="624" font-size="22" font-weight="bold" fill="#0f766e" text-anchor="middle">Happens for every question</text>
+<rect x="80" y="660" width="2240" height="170" rx="10" fill="#fdfdfd" stroke="#333" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="1200" y="696" font-size="22" font-weight="bold" fill="#222" text-anchor="middle">What the operator sees</text>
+<rect x="130" y="716" width="760" height="92" rx="16" fill="#fff" stroke="#777" stroke-width="3"/>
+<text x="510" y="752" font-size="17" font-weight="bold" fill="#777" text-anchor="middle">Operator asks</text>
+<text x="510" y="788" font-size="22" font-weight="normal" fill="#222" text-anchor="middle">“Why was demand so high on this day?”</text>
+<line x1="910" y1="762" x2="1010" y2="762" stroke="#000" stroke-width="6" marker-end="url(#big)"/>
+<text x="960" y="742" font-size="15" font-weight="normal" fill="#777" text-anchor="middle" font-style="italic">Steps 1–5</text>
+<rect x="1030" y="716" width="1240" height="92" rx="16" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+<text x="1650" y="746" font-size="17" font-weight="bold" fill="#0f766e" text-anchor="middle">Plain-language answer</text>
+<text x="1650" y="778" font-size="19" font-weight="normal" fill="#222" text-anchor="middle">Demand was above the seasonal norm mainly because of afternoon heat;</text>
+<text x="1650" y="801" font-size="19" font-weight="normal" fill="#222" text-anchor="middle">the effect was stronger than usual at this hour.</text>
+<rect x="80" y="860" width="530" height="96" rx="14" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+<rect x="80" y="860" width="12" height="96" rx="4" fill="#0f766e"/>
+<text x="351" y="897" font-size="24" font-weight="bold" fill="#222" text-anchor="middle">Trustworthy</text>
+<text x="351" y="929" font-size="18" font-weight="normal" fill="#666" text-anchor="middle">Every number traces back to the analysis</text>
+<rect x="650" y="860" width="530" height="96" rx="14" fill="#fff" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="650" y="860" width="12" height="96" rx="4" fill="#4a6fa5"/>
+<text x="921" y="897" font-size="24" font-weight="bold" fill="#222" text-anchor="middle">Private</text>
+<text x="921" y="929" font-size="18" font-weight="normal" fill="#666" text-anchor="middle">Runs on the company's own machine</text>
+<rect x="1220" y="860" width="530" height="96" rx="14" fill="#fff" stroke="#e0b050" stroke-width="3"/>
+<rect x="1220" y="860" width="12" height="96" rx="4" fill="#e0b050"/>
+<text x="1491" y="897" font-size="24" font-weight="bold" fill="#222" text-anchor="middle">Fast</text>
+<text x="1491" y="929" font-size="18" font-weight="normal" fill="#666" text-anchor="middle">Heavy analysis is done in advance</text>
+<rect x="1790" y="860" width="530" height="96" rx="14" fill="#fff" stroke="#8fb996" stroke-width="3"/>
+<rect x="1790" y="860" width="12" height="96" rx="4" fill="#8fb996"/>
+<text x="2061" y="897" font-size="24" font-weight="bold" fill="#222" text-anchor="middle">Easy To Use</text>
+<text x="2061" y="929" font-size="18" font-weight="normal" fill="#666" text-anchor="middle">Pick a date, get charts and a reason</text>
+<rect x="104" y="984" width="2192" height="2" rx="0" fill="#d9f2ef" stroke="#d9f2ef" stroke-width="0"/>
+<text x="1200" y="1012" font-size="18" font-weight="normal" fill="#888" text-anchor="middle" font-style="italic">Today it explains past demand; forecasting future demand is a possible next step.</text>
+</svg>

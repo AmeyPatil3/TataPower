@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1190" width="2000" height="1190">
+<defs>
+<style>text { font-family: Arial, Helvetica, "Liberation Sans", sans-serif; }</style>
+<marker id="ms" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="6" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#000"/></marker>
+<marker id="big" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="10" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#000"/></marker>
+</defs>
+<rect width="2000" height="1190" fill="#ffffff"/>
+<text x="1000" y="38" font-size="28" font-weight="bold" fill="#222" text-anchor="middle">TataPower · Layered Architecture</text>
+<rect x="40" y="60" width="1920" height="150" rx="14" fill="#eef3fa" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="40" y="60" width="220" height="150" rx="14" fill="#4a6fa5" stroke="#4a6fa5" stroke-width="3"/>
+<text x="150" y="133.0" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">Presentation</text>
+<text x="150" y="159.0" font-size="14" font-weight="normal" fill="#fff" text-anchor="middle">frontend/ · Chart.js</text>
+<rect x="40" y="250" width="1920" height="190" rx="14" fill="#f1f8f7" stroke="#0f766e" stroke-width="3"/>
+<rect x="40" y="250" width="220" height="190" rx="14" fill="#0f766e" stroke="#0f766e" stroke-width="3"/>
+<text x="150" y="343.0" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">REST API</text>
+<text x="150" y="369.0" font-size="14" font-weight="normal" fill="#fff" text-anchor="middle">backend/app.py · stdlib HTTP</text>
+<rect x="40" y="480" width="1920" height="260" rx="14" fill="#f7f7f7" stroke="#777" stroke-width="3"/>
+<rect x="40" y="480" width="220" height="260" rx="14" fill="#777" stroke="#777" stroke-width="3"/>
+<text x="150" y="608.0" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">Service Layer</text>
+<text x="150" y="634.0" font-size="14" font-weight="normal" fill="#fff" text-anchor="middle">backend/services/</text>
+<rect x="40" y="780" width="1920" height="190" rx="14" fill="#f1f6fb" stroke="#4a6fa5" stroke-width="3"/>
+<rect x="40" y="780" width="220" height="190" rx="14" fill="#4a6fa5" stroke="#4a6fa5" stroke-width="3"/>
+<text x="150" y="873.0" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">Data And External</text>
+<text x="150" y="899.0" font-size="14" font-weight="normal" fill="#fff" text-anchor="middle">SQLite + outside APIs</text>
+<rect x="40" y="1010" width="1920" height="140" rx="14" fill="#fdf6e6" stroke="#e0b050" stroke-width="3"/>
+<rect x="40" y="1010" width="220" height="140" rx="14" fill="#e0b050" stroke="#e0b050" stroke-width="3"/>
+<text x="150" y="1078.0" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">Offline Pipeline</text>
+<text x="150" y="1104.0" font-size="14" font-weight="normal" fill="#fff" text-anchor="middle">notebooks/ · scripts/</text>
+<rect x="280" y="105" width="380" height="70" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="470" y="135" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Load Curve + DTW</text>
+<text x="470" y="158" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">96 intervals · top-3 similar days</text>
+<rect x="680" y="105" width="380" height="70" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="870" y="135" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Diurnal HTE Chart</text>
+<text x="870" y="158" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">Temperature · Humidity by hour</text>
+<rect x="1080" y="105" width="380" height="70" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1270" y="135" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">SHAP Importance</text>
+<text x="1270" y="158" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">Season-wise feature bars</text>
+<rect x="1480" y="105" width="380" height="70" rx="8" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1670" y="135" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">Evidence Chat</text>
+<text x="1670" y="158" font-size="15" font-weight="normal" fill="#777" text-anchor="middle">Ask why · compare days / seasons</text>
+<rect x="280" y="266" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="438" y="292" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/health</text>
+<rect x="616" y="266" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="774" y="292" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/seasons</text>
+<rect x="952" y="266" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1110" y="292" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/dates</text>
+<rect x="1288" y="266" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1446" y="292" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/day/{date}</text>
+<rect x="1624" y="266" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1782" y="292" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/dtw/{date}</text>
+<rect x="280" y="318" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="438" y="344" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/causal/{season}</text>
+<rect x="616" y="318" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="774" y="344" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/hte/day/{date}</text>
+<rect x="952" y="318" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1110" y="344" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/xai/{season}</text>
+<rect x="1288" y="318" width="316" height="40" rx="8" fill="#dce6f4" stroke="#4a6fa5" stroke-width="2"/>
+<text x="1446" y="344" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">GET  /api/chat/history</text>
+<rect x="1624" y="318" width="316" height="40" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="2"/>
+<text x="1782" y="344" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">POST  /api/explain</text>
+<rect x="280" y="370" width="316" height="40" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="2"/>
+<text x="438" y="396" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">POST  /api/chat</text>
+<rect x="616" y="370" width="316" height="40" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="2"/>
+<text x="774" y="396" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">POST  /api/query</text>
+<rect x="952" y="370" width="316" height="40" rx="8" fill="#d9f2ef" stroke="#0f766e" stroke-width="2"/>
+<text x="1110" y="396" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">POST  /api/chat/clear</text>
+<rect x="280" y="496" width="1660" height="54" rx="10" fill="#d9f2ef" stroke="#0f766e" stroke-width="3"/>
+<text x="1110" y="530" font-size="19" font-weight="bold" fill="#0f766e" text-anchor="middle">ExplanationOrchestrator · builds the evidence packet, prompts the LLM, falls back to dynamic synthesis</text>
+<rect x="280.0" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="280.0" y="566" width="262" height="8" rx="3" fill="#5aa9a0"/>
+<text x="411.0" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">DTWService</text>
+<text x="411.0" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">fastdtw on 96-pt curves</text>
+<text x="411.0" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Top-3, future masked</text>
+<text x="411.0" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">dtw_matches cache</text>
+<rect x="559.6" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="559.6" y="566" width="262" height="8" rx="3" fill="#4a6fa5"/>
+<text x="690.6" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">CausalService</text>
+<text x="690.6" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Seasonal ATE + 95% CI</text>
+<text x="690.6" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Hourly HTE curves</text>
+<text x="690.6" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Row-level HTE</text>
+<rect x="839.2" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="839.2" y="566" width="262" height="8" rx="3" fill="#0f766e"/>
+<text x="970.2" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">XAIService</text>
+<text x="970.2" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">SHAP global importance</text>
+<text x="970.2" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Top-4 features</text>
+<text x="970.2" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">XGBoost attribution</text>
+<rect x="1118.8000000000002" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="1118.8000000000002" y="566" width="262" height="8" rx="3" fill="#8fb996"/>
+<text x="1249.8000000000002" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">WebSearchService</text>
+<text x="1249.8000000000002" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Cache → Open-Meteo</text>
+<text x="1249.8000000000002" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">→ DuckDuckGo</text>
+<text x="1249.8000000000002" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Date-specific context</text>
+<rect x="1398.4" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="1398.4" y="566" width="262" height="8" rx="3" fill="#e0b050"/>
+<text x="1529.4" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">SafeSQLAgent</text>
+<text x="1529.4" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Rule-based intent</text>
+<text x="1529.4" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Pydantic QueryIntent</text>
+<text x="1529.4" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Read-only SELECT</text>
+<rect x="1678.0" y="566" width="262" height="160" rx="8" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<rect x="1678.0" y="566" width="262" height="8" rx="3" fill="#7cc4bb"/>
+<text x="1809.0" y="604" font-size="19" font-weight="bold" fill="#222" text-anchor="middle">LMStudioClient</text>
+<text x="1809.0" y="640" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">OpenAI-compatible API</text>
+<text x="1809.0" y="666" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Auto-detects provider</text>
+<text x="1809.0" y="692" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Offline fallback</text>
+<rect x="280" y="796" width="820" height="160" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="690" y="826" font-size="20" font-weight="bold" fill="#2e4a7a" text-anchor="middle">tatapower.db (SQLite)</text>
+<rect x="296" y="846" width="148" height="36" rx="6" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+<text x="370" y="870" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">load_data</text>
+<rect x="456" y="846" width="148" height="36" rx="6" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="530" y="870" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">causal_effects</text>
+<rect x="616" y="846" width="148" height="36" rx="6" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+<text x="690" y="870" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">xai_results</text>
+<rect x="776" y="846" width="148" height="36" rx="6" fill="#fff" stroke="#5aa9a0" stroke-width="2"/>
+<text x="850" y="870" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">dtw_matches</text>
+<rect x="936" y="846" width="148" height="36" rx="6" fill="#fff" stroke="#8fb996" stroke-width="2"/>
+<text x="1010" y="870" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">web_context</text>
+<rect x="296" y="896" width="148" height="36" rx="6" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="370" y="920" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">explanations</text>
+<rect x="456" y="896" width="148" height="36" rx="6" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="530" y="920" font-size="15" font-weight="bold" fill="#222" text-anchor="middle">chat_messages</text>
+<rect x="616" y="896" width="148" height="36" rx="6" fill="#f4f4f4" stroke="#ccc" stroke-width="2"/>
+<text x="690" y="920" font-size="15" font-weight="bold" fill="#999" text-anchor="middle">documents</text>
+<rect x="776" y="896" width="148" height="36" rx="6" fill="#f4f4f4" stroke="#ccc" stroke-width="2"/>
+<text x="850" y="920" font-size="15" font-weight="bold" fill="#999" text-anchor="middle">predictions</text>
+<text x="1060" y="946" font-size="13" font-weight="normal" fill="#999" text-anchor="end" font-style="italic">grey = defined, not used at runtime</text>
+<rect x="1130" y="796" width="810" height="160" rx="10" fill="#fff" stroke="#777" stroke-width="2"/>
+<text x="1535" y="826" font-size="20" font-weight="bold" fill="#444" text-anchor="middle">External Services</text>
+<rect x="1146" y="846" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1271" y="870" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Open-Meteo archive</text>
+<rect x="1408" y="846" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1533" y="870" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">DuckDuckGo HTML</text>
+<rect x="1670" y="846" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1795" y="870" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">LM Studio :1234</text>
+<rect x="1146" y="896" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1271" y="920" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Ollama :11434</text>
+<rect x="1408" y="896" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1533" y="920" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">Groq (API key)</text>
+<rect x="1670" y="896" width="250" height="36" rx="6" fill="#f7f7f7" stroke="#999" stroke-width="2"/>
+<text x="1795" y="920" font-size="15" font-weight="bold" fill="#333" text-anchor="middle">OpenAI (API key)</text>
+<rect x="280.0" y="1048" width="270" height="66" rx="8" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="415.0" y="1088" font-size="18" font-weight="bold" fill="#222" text-anchor="middle">Seasonal CSVs 2018–2026</text>
+<line x1="554.0" y1="1081" x2="598.0" y2="1081" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<rect x="602.5" y="1048" width="270" height="66" rx="8" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="737.5" y="1088" font-size="18" font-weight="bold" fill="#222" text-anchor="middle">EconML Causal Forest</text>
+<line x1="876.5" y1="1081" x2="920.5" y2="1081" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<rect x="925.0" y="1048" width="270" height="66" rx="8" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="1060.0" y="1088" font-size="18" font-weight="bold" fill="#222" text-anchor="middle">XGBoost + SHAP</text>
+<line x1="1199.0" y1="1081" x2="1243.0" y2="1081" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<rect x="1247.5" y="1048" width="270" height="66" rx="8" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="1382.5" y="1088" font-size="18" font-weight="bold" fill="#222" text-anchor="middle">ingest.py</text>
+<line x1="1521.5" y1="1081" x2="1565.5" y2="1081" stroke="#000" stroke-width="4" marker-end="url(#ms)"/>
+<rect x="1570.0" y="1048" width="270" height="66" rx="8" fill="#fff" stroke="#e0b050" stroke-width="2"/>
+<text x="1705.0" y="1088" font-size="18" font-weight="bold" fill="#222" text-anchor="middle">extract_and_populate.py</text>
+<line x1="980" y1="212" x2="980" y2="248" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="1020" y1="248" x2="1020" y2="212" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="980" y1="442" x2="980" y2="478" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="1020" y1="478" x2="1020" y2="442" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="980" y1="742" x2="980" y2="778" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="1020" y1="778" x2="1020" y2="742" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<line x1="1000" y1="1008" x2="1000" y2="972" stroke="#000" stroke-width="5" marker-end="url(#ms)"/>
+<text x="1020" y="992" font-size="14" font-weight="normal" fill="#777" text-anchor="start" font-style="italic">populates</text>
+<text x="1040" y="232" font-size="14" font-weight="normal" fill="#777" text-anchor="start" font-style="italic">request / response</text>
+<text x="1040" y="466" font-size="14" font-weight="normal" fill="#777" text-anchor="start" font-style="italic">calls</text>
+<text x="1040" y="766" font-size="14" font-weight="normal" fill="#777" text-anchor="start" font-style="italic">reads / writes</text>
+<text x="1000" y="1176" font-size="17" font-weight="normal" fill="#888" text-anchor="middle" font-style="italic">Offline results are loaded once; at query time services read SQLite and the web, never refit models.</text>
+</svg>
